@@ -1,0 +1,2105 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eksplorasi Tata Surya - Media Pembelajaran Geografi Kelas X</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            space: {
+              950: '#040714',
+              900: '#090E24',
+              800: '#111936',
+              700: '#1B264F',
+            },
+            cosmic: {
+              purple: '#6D28D9',
+              indigo: '#4F46E5',
+              cyan: '#06B6D4',
+              gold: '#F59E0B',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Cosmic Background & Animations */
+    body {
+      background-color: #040714;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+
+    .starfield {
+      background-image: 
+        radial-gradient(1px 1px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 90px 40px, #38bdf8, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 160px 120px, #fbbf24, rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 230px 80px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(1px 1px at 310px 190px, #a78bfa, rgba(0,0,0,0));
+      background-repeat: repeat;
+      background-size: 350px 250px;
+    }
+
+    .glass-card {
+      background: rgba(17, 25, 54, 0.72);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(56, 189, 248, 0.16);
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #040714;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #06B6D4;
+    }
+  </style>
+</head>
+<body class="starfield min-h-screen flex flex-col selection:bg-cyan-500 selection:text-space-950">
+
+  <!-- Toast Notification Container (Pengganti alert) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- Top Navbar -->
+  <header class="sticky top-0 z-40 glass-card border-b border-cyan-500/20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 sm:h-20">
+        <!-- Brand / Logo -->
+        <a href="#beranda" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-indigo-500 to-purple-600 flex items-center justify-center shadow-lg shadow-cyan-500/25 group-hover:scale-105 transition">
+            <i class="fa-solid fa-earth-asia text-white text-lg"></i>
+          </div>
+          <div>
+            <span class="font-display font-bold text-base sm:text-lg tracking-tight text-white block leading-none">ASTRO<span class="text-cyan-400">GEO</span> X</span>
+            <span class="text-[11px] text-slate-400 font-medium tracking-wider uppercase">Geografi Kelas X • Fase E</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links (4 Tahap Belajar) -->
+        <nav class="hidden lg:flex items-center gap-1">
+          <a href="#tahap-1" class="px-3 py-2 rounded-xl text-xs xl:text-sm font-medium text-slate-300 hover:text-cyan-300 hover:bg-white/5 transition flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-cyan-500/20 text-cyan-400 text-xs flex items-center justify-center font-bold">1</span>
+            Pengantar (Mentimeter)
+          </a>
+          <a href="#tahap-2" class="px-3 py-2 rounded-xl text-xs xl:text-sm font-medium text-slate-300 hover:text-rose-300 hover:bg-white/5 transition flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-rose-500/20 text-rose-400 text-xs flex items-center justify-center font-bold">2</span>
+            Audio-Visual (Video)
+          </a>
+          <a href="#tahap-3" class="px-3 py-2 rounded-xl text-xs xl:text-sm font-medium text-slate-300 hover:text-amber-300 hover:bg-white/5 transition flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-amber-500/20 text-amber-400 text-xs flex items-center justify-center font-bold">3</span>
+            Materi & Scratch
+          </a>
+          <a href="#tahap-4" class="px-3 py-2 rounded-xl text-xs xl:text-sm font-medium text-slate-300 hover:text-purple-300 hover:bg-white/5 transition flex items-center gap-2">
+            <span class="w-5 h-5 rounded-full bg-purple-500/20 text-purple-400 text-xs flex items-center justify-center font-bold">4</span>
+            Evaluasi (Genially)
+          </a>
+        </nav>
+
+        <!-- Action Buttons: Progress & Teacher Settings -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Device View Switcher (HP vs Laptop) -->
+          <div class="flex items-center bg-space-950/90 border border-slate-700/80 p-1 rounded-xl" role="group" aria-label="Pilih Versi Tampilan">
+            <button id="btn-mode-laptop" onclick="setDeviceViewMode('laptop')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer bg-cyan-500 text-space-950" title="Tampilan Laptop / Layar Lebar">
+              <i class="fa-solid fa-laptop"></i>
+              <span class="hidden sm:inline">Laptop</span>
+            </button>
+            <button id="btn-mode-hp" onclick="setDeviceViewMode('hp')" class="px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer text-slate-300 hover:text-white" title="Tampilan HP / Mobile">
+              <i class="fa-solid fa-mobile-screen-button"></i>
+              <span class="hidden sm:inline">HP</span>
+            </button>
+          </div>
+
+          <!-- Student Progress Pill -->
+          <div class="hidden md:flex items-center gap-2 bg-space-950/80 border border-slate-700/70 px-3 py-1.5 rounded-full">
+            <i class="fa-solid fa-rocket text-amber-400 text-xs"></i>
+            <span class="text-xs text-slate-300 font-medium">Progres:</span>
+            <span id="progress-badge" class="text-xs font-bold text-cyan-400">0/4</span>
+          </div>
+
+          <!-- Button Buka Panel Pengaturan Link Guru -->
+          <button onclick="openSettingsModal()" class="px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs sm:text-sm font-semibold shadow-lg shadow-indigo-500/25 flex items-center gap-2 transition cursor-pointer">
+            <i class="fa-solid fa-sliders"></i>
+            <span class="hidden sm:inline">Atur Link Media</span>
+            <span class="sm:hidden">Link</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Progress Bar Strip -->
+    <div class="w-full h-1 bg-space-950">
+      <div id="top-progress-bar" class="h-full bg-gradient-to-r from-cyan-400 via-rose-400 via-amber-400 to-purple-500 transition-all duration-500" style="width: 0%"></div>
+    </div>
+  </header>
+
+  <!-- Main Content (Dapat beralih antara Versi Laptop penuh dan Versi HP ringkas) -->
+  <main id="app-viewport-wrapper" class="flex-1 w-full transition-all duration-300 pb-20 lg:pb-0">
+
+    <!-- Banner Info Mode Perangkat Aktif -->
+    <div id="device-mode-banner" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4">
+      <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 rounded-2xl bg-space-900/80 border border-cyan-500/25 text-xs">
+        <div class="flex items-center gap-2 text-slate-300">
+          <i id="banner-device-icon" class="fa-solid fa-laptop text-cyan-400"></i>
+          <span>Mode Aktif: <strong id="banner-device-label" class="text-white">Versi Laptop (Layar Lebar)</strong></span>
+        </div>
+        <div class="flex items-center gap-3">
+          <span class="text-slate-400 hidden sm:inline">Progres Belajar: <strong id="progress-badge-mobile" class="text-cyan-400">0/4</strong></span>
+          <button onclick="toggleDeviceViewMode()" class="text-cyan-400 hover:text-cyan-300 font-semibold underline cursor-pointer">
+            Ganti ke <span id="banner-switch-target">Versi HP</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- HERO SECTION                                                          -->
+    <!-- ===================================================================== -->
+    <section id="beranda" class="relative pt-10 pb-16 sm:pt-16 sm:pb-24 overflow-hidden">
+      <!-- Ambient Cosmic Glow -->
+      <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[500px] h-[300px] bg-indigo-600/20 blur-[120px] rounded-full pointer-events-none"></div>
+      <div class="absolute bottom-0 right-10 w-[350px] h-[250px] bg-cyan-500/15 blur-[100px] rounded-full pointer-events-none"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Left Text Content -->
+          <div class="lg:col-span-7 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-500/10 border border-cyan-500/30 text-cyan-300 text-xs sm:text-sm font-medium mb-6">
+              <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+              Kurikulum Merdeka • Geografi SMA/MA Kelas X
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-white leading-tight mb-5">
+              Menjelajahi Dinamika <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-sky-300 to-amber-300">Tata Surya</span> & Alam Semesta
+            </h1>
+
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto lg:mx-0 mb-8">
+              Media pembelajaran interaktif berbasis eksplorasi digital untuk memahami teori pembentukan tata surya, karakteristik anggota tata surya, serta dinamika rotasi dan revolusi Bumi terhadap kehidupan.
+            </p>
+
+            <!-- Quick Jump Buttons ke 4 Tahap -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-2.5 sm:gap-3">
+              <a href="#tahap-1" class="px-4 py-3 rounded-2xl bg-cyan-500 hover:bg-cyan-400 text-space-950 font-bold text-xs sm:text-sm shadow-lg shadow-cyan-500/25 flex items-center gap-2 transition">
+                <i class="fa-solid fa-comments"></i>
+                1. Pengantar
+              </a>
+              <a href="#tahap-2" class="px-4 py-3 rounded-2xl glass-card hover:bg-white/10 text-white font-semibold text-xs sm:text-sm border border-rose-500/40 flex items-center gap-2 transition">
+                <i class="fa-solid fa-circle-play text-rose-400"></i>
+                2. Video Materi
+              </a>
+              <a href="#tahap-3" class="px-4 py-3 rounded-2xl glass-card hover:bg-white/10 text-white font-semibold text-xs sm:text-sm border border-amber-500/40 flex items-center gap-2 transition">
+                <i class="fa-solid fa-cat text-amber-400"></i>
+                3. Materi & Scratch
+              </a>
+              <a href="#tahap-4" class="px-4 py-3 rounded-2xl glass-card hover:bg-white/10 text-white font-semibold text-xs sm:text-sm border border-purple-500/40 flex items-center gap-2 transition">
+                <i class="fa-solid fa-trophy text-purple-400"></i>
+                4. Evaluasi Genially
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Visual Card: Learning Roadmap Overview -->
+          <div class="lg:col-span-5">
+            <div class="glass-card rounded-3xl p-6 border border-cyan-500/25 shadow-2xl relative animate-float">
+              <div class="flex items-center justify-between mb-4">
+                <h2 class="font-display font-bold text-lg text-white flex items-center gap-2">
+                  <i class="fa-solid fa-route text-cyan-400"></i>
+                  Alur Belajar Terintegrasi
+                </h2>
+                <span class="text-xs px-2.5 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-semibold">4 Tahap</span>
+              </div>
+
+              <div class="space-y-3">
+                <!-- Pilar 1 -->
+                <a href="#tahap-1" class="block p-3.5 rounded-2xl bg-space-900/90 border border-cyan-500/20 hover:border-cyan-400 transition group">
+                  <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-bold text-xs shrink-0 group-hover:bg-cyan-500 group-hover:text-space-950 transition">
+                      01
+                    </div>
+                    <div class="flex-1">
+                      <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-white text-sm">Apersepsi & Pemantik</h3>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-cyan-500/15 text-cyan-300">Mentimeter</span>
+                      </div>
+                      <p class="text-xs text-slate-400 mt-0.5">Pemantik ide awal & jajak pendapat interaktif kelas.</p>
+                    </div>
+                  </div>
+                </a>
+
+                <!-- Pilar 2 -->
+                <a href="#tahap-2" class="block p-3.5 rounded-2xl bg-space-900/90 border border-rose-500/20 hover:border-rose-400 transition group">
+                  <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center font-bold text-xs shrink-0 group-hover:bg-rose-500 group-hover:text-white transition">
+                      02
+                    </div>
+                    <div class="flex-1">
+                      <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-white text-sm">Penguatan Audio-Visual</h3>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-rose-500/15 text-rose-300">Video Materi</span>
+                      </div>
+                      <p class="text-xs text-slate-400 mt-0.5">Simak video penjelasan & lembar catatan poin penting siswa.</p>
+                    </div>
+                  </div>
+                </a>
+
+                <!-- Pilar 3 -->
+                <a href="#tahap-3" class="block p-3.5 rounded-2xl bg-space-900/90 border border-amber-500/20 hover:border-amber-400 transition group">
+                  <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-amber-500/20 text-amber-400 flex items-center justify-center font-bold text-xs shrink-0 group-hover:bg-amber-500 group-hover:text-space-950 transition">
+                      03
+                    </div>
+                    <div class="flex-1">
+                      <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-white text-sm">Eksplorasi Materi & Simulasi</h3>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-amber-500/15 text-amber-300">Scratch</span>
+                      </div>
+                      <p class="text-xs text-slate-400 mt-0.5">Konsep inti Tata Surya & simulasi orbit interaktif Scratch.</p>
+                    </div>
+                  </div>
+                </a>
+
+                <!-- Pilar 4 -->
+                <a href="#tahap-4" class="block p-3.5 rounded-2xl bg-space-900/90 border border-purple-500/20 hover:border-purple-400 transition group">
+                  <div class="flex items-start gap-3">
+                    <div class="w-9 h-9 rounded-xl bg-purple-500/20 text-purple-400 flex items-center justify-center font-bold text-xs shrink-0 group-hover:bg-purple-500 group-hover:text-white transition">
+                      04
+                    </div>
+                    <div class="flex-1">
+                      <div class="flex items-center justify-between">
+                        <h3 class="font-bold text-white text-sm">Evaluasi & Kuis Gamifikasi</h3>
+                        <span class="text-[10px] font-semibold px-2 py-0.5 rounded bg-purple-500/15 text-purple-300">Genially</span>
+                      </div>
+                      <p class="text-xs text-slate-400 mt-0.5">Uji pemahaman & misi kuis interaktif Genially.</p>
+                    </div>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAHAP 1: APERSEPSI & PENGANTAR (INTEGRASI MENTIMETER)                 -->
+    <!-- ===================================================================== -->
+    <section id="tahap-1" class="py-14 sm:py-20 border-t border-slate-800/80 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <div class="inline-flex items-center gap-2 text-cyan-400 font-semibold text-xs sm:text-sm uppercase tracking-wider mb-2">
+              <i class="fa-solid fa-satellite-dish"></i>
+              Tahap 01 • Apersepsi & Pengantar
+            </div>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">
+              Pemantik Awal Bersama <span class="text-cyan-400">Mentimeter</span>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">
+              Sebelum menjelajahi ruang angkasa lebih jauh, mari bagikan pengetahuan awalmu melalui kuesioner interaktif / Word Cloud Mentimeter di bawah ini.
+            </p>
+          </div>
+
+          <!-- Mark Complete Checkbox Button -->
+          <button id="btn-complete-1" onclick="toggleStageComplete(1)" class="self-start md:self-auto px-4 py-2.5 rounded-xl border border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
+            <i class="fa-regular fa-circle-check"></i>
+            <span>Tandai Tahap 1 Selesai</span>
+          </button>
+        </div>
+
+        <!-- Quick URL Bar untuk Mentimeter -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 mb-6 border border-cyan-500/25">
+          <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center">
+            <div class="flex items-center gap-2.5 text-cyan-300 font-semibold text-sm shrink-0">
+              <i class="fa-solid fa-link"></i>
+              <span>Tautan Mentimeter:</span>
+            </div>
+            <input 
+              type="text" 
+              id="input-menti-url" 
+              placeholder="Tempel link Mentimeter (contoh: https://www.menti.com/al... atau kode embed)" 
+              class="flex-1 bg-space-950/90 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition"
+            />
+            <div class="flex flex-wrap sm:flex-nowrap gap-2">
+              <button onclick="applyMentimeterUrl()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-space-950 font-bold text-sm transition cursor-pointer flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i>
+                Tampilkan
+              </button>
+              <a id="btn-menti-newtab" href="https://www.menti.com" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-sm border border-slate-600 transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                Buka Tab Baru
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Display Area: Live Iframe OR Built-in Mentimeter Interactive Demo -->
+        <div class="glass-card rounded-3xl overflow-hidden border border-cyan-500/20 shadow-2xl">
+          <!-- Browser Top Bar Decoration -->
+          <div class="bg-space-950/90 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="w-3 h-3 rounded-full bg-rose-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-amber-500/80"></span>
+              <span class="w-3 h-3 rounded-full bg-emerald-500/80"></span>
+              <span id="menti-status-label" class="ml-2 text-xs text-slate-400 font-medium">Mode Simulasi Pengantar Bawaan (Siap dihubungkan ke Mentimeter)</span>
+            </div>
+            <button id="btn-reset-menti" onclick="resetMentimeterDemo()" class="hidden text-xs text-cyan-400 hover:underline cursor-pointer">
+              Kembali ke Simulasi Bawaan
+            </button>
+          </div>
+
+          <!-- Iframe Container (Hidden until user inputs URL) -->
+          <div id="menti-iframe-wrapper" class="hidden w-full h-[460px] sm:h-[540px] bg-white">
+            <iframe id="menti-iframe" src="" class="w-full h-full border-0" allowfullscreen title="Aktivitas Mentimeter"></iframe>
+          </div>
+
+          <!-- Built-in Interactive Warm-up Poll (Fallback jika link Mentimeter belum dimasukkan) -->
+          <div id="menti-demo-wrapper" class="p-6 sm:p-10 bg-gradient-to-br from-space-900 via-space-950 to-indigo-950/50">
+            <div class="max-w-3xl mx-auto">
+              <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
+                <span class="px-3 py-1 rounded-full bg-cyan-500/15 text-cyan-300 text-xs font-semibold border border-cyan-500/30">
+                  <i class="fa-solid fa-sparkles mr-1"></i> Simulasi Pertanyaan Pemantik
+                </span>
+                <span class="text-xs text-slate-400">Masukkan link Mentimeter asli Anda pada kolom di atas untuk mode kelas live</span>
+              </div>
+
+              <h3 class="font-display text-xl sm:text-2xl font-bold text-white mb-2">
+                "Menurutmu, fenomena alam apa di Bumi yang paling dipengaruhi oleh posisi dan pergerakan benda langit di Tata Surya?"
+              </h3>
+              <p class="text-sm text-slate-400 mb-6">Pilih jawaban atau kirimkan kata kunci untuk melihat respons kelas secara langsung:</p>
+
+              <!-- Interactive Poll Options -->
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6" id="demo-poll-options">
+                <button onclick="voteDemoPoll(0)" class="p-4 rounded-2xl bg-space-800/80 hover:bg-cyan-500/15 border border-slate-700 hover:border-cyan-400 text-left transition cursor-pointer group">
+                  <div class="flex justify-between items-center mb-1.5">
+                    <span class="font-semibold text-white group-hover:text-cyan-300 text-sm">Siang, Malam & Perbedaan Waktu</span>
+                    <span id="poll-pct-0" class="text-xs font-bold text-cyan-400">42%</span>
+                  </div>
+                  <div class="w-full h-2 bg-space-950 rounded-full overflow-hidden">
+                    <div id="poll-bar-0" class="h-full bg-cyan-400 transition-all duration-500" style="width: 42%"></div>
+                  </div>
+                </button>
+
+                <button onclick="voteDemoPoll(1)" class="p-4 rounded-2xl bg-space-800/80 hover:bg-amber-500/15 border border-slate-700 hover:border-amber-400 text-left transition cursor-pointer group">
+                  <div class="flex justify-between items-center mb-1.5">
+                    <span class="font-semibold text-white group-hover:text-amber-300 text-sm">Pergantian Musim & Iklim</span>
+                    <span id="poll-pct-1" class="text-xs font-bold text-amber-400">28%</span>
+                  </div>
+                  <div class="w-full h-2 bg-space-950 rounded-full overflow-hidden">
+                    <div id="poll-bar-1" class="h-full bg-amber-400 transition-all duration-500" style="width: 28%"></div>
+                  </div>
+                </button>
+
+                <button onclick="voteDemoPoll(2)" class="p-4 rounded-2xl bg-space-800/80 hover:bg-purple-500/15 border border-slate-700 hover:border-purple-400 text-left transition cursor-pointer group">
+                  <div class="flex justify-between items-center mb-1.5">
+                    <span class="font-semibold text-white group-hover:text-purple-300 text-sm">Pasang Surut Air Laut</span>
+                    <span id="poll-pct-2" class="text-xs font-bold text-purple-400">18%</span>
+                  </div>
+                  <div class="w-full h-2 bg-space-950 rounded-full overflow-hidden">
+                    <div id="poll-bar-2" class="h-full bg-purple-400 transition-all duration-500" style="width: 18%"></div>
+                  </div>
+                </button>
+
+                <button onclick="voteDemoPoll(3)" class="p-4 rounded-2xl bg-space-800/80 hover:bg-emerald-500/15 border border-slate-700 hover:border-emerald-400 text-left transition cursor-pointer group">
+                  <div class="flex justify-between items-center mb-1.5">
+                    <span class="font-semibold text-white group-hover:text-emerald-300 text-sm">Gerhana Bulan & Matahari</span>
+                    <span id="poll-pct-3" class="text-xs font-bold text-emerald-400">12%</span>
+                  </div>
+                  <div class="w-full h-2 bg-space-950 rounded-full overflow-hidden">
+                    <div id="poll-bar-3" class="h-full bg-emerald-400 transition-all duration-500" style="width: 12%"></div>
+                  </div>
+                </button>
+              </div>
+
+              <!-- Mini Word Cloud Input -->
+              <div class="pt-4 border-t border-slate-800">
+                <div class="flex flex-col sm:flex-row gap-2 mb-3">
+                  <input type="text" id="wordcloud-input" maxlength="24" placeholder="Ketik 1 kata tentang Tata Surya (misal: Gravitasi, Orbit, Nebula)..." class="flex-1 bg-space-950 border border-slate-700 rounded-xl px-3.5 py-2 text-sm text-white outline-none focus:border-cyan-400" />
+                  <button onclick="addWordCloudTag()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition cursor-pointer">
+                    Kirim Kata
+                  </button>
+                </div>
+                <div id="wordcloud-tags" class="flex flex-wrap items-center gap-2">
+                  <span class="px-3 py-1 rounded-full bg-cyan-500/20 text-cyan-300 text-sm font-bold">Gravitasi</span>
+                  <span class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold">Matahari</span>
+                  <span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-base font-bold">Rotasi Bumi</span>
+                  <span class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-semibold">Galaksi Bima Sakti</span>
+                  <span class="px-3 py-1 rounded-full bg-sky-500/20 text-sky-300 text-sm font-semibold">Orbit Elips</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAHAP 2: PENGUATAN KONSEP AUDIO-VISUAL (VIDEO PEMBELAJARAN)           -->
+    <!-- ===================================================================== -->
+    <section id="tahap-2" class="py-14 sm:py-20 border-t border-slate-800/80 bg-space-900/20 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <div class="inline-flex items-center gap-2 text-rose-400 font-semibold text-xs sm:text-sm uppercase tracking-wider mb-2">
+              <i class="fa-solid fa-film"></i>
+              Tahap 02 • Penguatan Konsep Audio-Visual
+            </div>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">
+              Video Pembelajaran <span class="text-rose-400">Dinamika Tata Surya</span>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">
+              Simak tayangan video pembelajaran dari YouTube atau Google Drive berikut untuk memperkuat pemahaman visual sebelum mengeksplorasi simulasi Scratch.
+            </p>
+          </div>
+
+          <button id="btn-complete-2" onclick="toggleStageComplete(2)" class="self-start md:self-auto px-4 py-2.5 rounded-xl border border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300 text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
+            <i class="fa-regular fa-circle-check"></i>
+            <span>Tandai Tahap 2 Selesai</span>
+          </button>
+        </div>
+
+        <!-- Quick URL Bar untuk Video YouTube / Google Drive -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 mb-6 border border-rose-500/25">
+          <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center">
+            <div class="flex items-center gap-2.5 text-rose-300 font-semibold text-sm shrink-0">
+              <i class="fa-brands fa-youtube text-rose-400 text-base"></i>
+              <span>Tautan Video (YouTube / G-Drive):</span>
+            </div>
+            <input 
+              type="text" 
+              id="input-video-url" 
+              placeholder="Tempel link YouTube (youtu.be/... atau youtube.com/watch?v=...) atau Google Drive Video..." 
+              class="flex-1 bg-space-950/90 border border-slate-700 focus:border-rose-400 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition"
+            />
+            <div class="flex flex-wrap sm:flex-nowrap gap-2">
+              <button onclick="applyVideoUrl()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm transition cursor-pointer flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i>
+                Putar Video
+              </button>
+              <button onclick="toggleElementFullscreen('video-player-container')" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-sm border border-slate-600 transition cursor-pointer flex items-center justify-center gap-2">
+                <i class="fa-solid fa-expand"></i>
+                Mode Bioskop
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Video Player + Playlist & Student Observation Worksheet Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left 8 Cols: Responsive 16:9 Video Player + Chapter Selector -->
+          <div class="lg:col-span-8 space-y-5">
+            <div id="video-player-container" class="glass-card rounded-3xl overflow-hidden border border-rose-500/25 shadow-2xl">
+              <!-- Top Player Status Bar -->
+              <div class="bg-space-950/90 px-4 py-3 border-b border-slate-800 flex items-center justify-between gap-2">
+                <span id="video-status-label" class="text-xs text-slate-300 font-medium truncate">
+                  <i class="fa-solid fa-circle-play text-rose-400 mr-1.5"></i>Bab 1: Proses Terbentuknya Tata Surya (Teori Nebula & Planetesimal)
+                </span>
+                <a id="btn-video-newtab" href="https://www.youtube.com/watch?v=libKVRa01L8" target="_blank" rel="noopener noreferrer" class="text-xs text-rose-400 hover:underline shrink-0 flex items-center gap-1">
+                  <span>Buka di YouTube</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
+                </a>
+              </div>
+
+              <!-- 16:9 Responsive Iframe Wrapper -->
+              <div class="relative w-full aspect-video bg-space-950">
+                <iframe 
+                  id="video-iframe" 
+                  width="560" 
+                  height="315" 
+                  src="https://www.youtube.com/embed/libKVRa01L8?si=mgyJFXm1XdCMMo-q" 
+                  class="w-full h-full border-0" 
+                  title="YouTube video player" 
+                  frameborder="0" 
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                  referrerpolicy="strict-origin-when-cross-origin" 
+                  allowfullscreen>
+                </iframe>
+              </div>
+            </div>
+
+            <!-- Daftar Bab Video Materi / Rekomendasi -->
+            <div class="glass-card rounded-3xl p-5 sm:p-6 border border-slate-700/70">
+              <div class="flex items-center justify-between mb-4">
+                <h3 class="font-display font-bold text-base sm:text-lg text-white flex items-center gap-2">
+                  <i class="fa-solid fa-list-ul text-rose-400"></i>
+                  Daftar Bab Video Materi Tata Surya
+                </h3>
+                <span class="text-xs text-slate-400">Klik bab untuk memutar tayangan</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="video-chapters-grid">
+                <button onclick="selectVideoChapter(0)" id="chapter-btn-0" class="video-chapter-btn p-4 rounded-2xl bg-rose-500/15 border border-rose-400 text-left transition cursor-pointer">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-rose-300">Bab 01 • 04:10</span>
+                    <i class="fa-solid fa-volume-high text-rose-400 text-xs"></i>
+                  </div>
+                  <h4 class="font-bold text-white text-sm leading-snug">Terbentuknya Tata Surya & Struktur Matahari</h4>
+                  <p class="text-[11px] text-slate-400 mt-1">Teori Nebula, Planetesimal & susunan anggota tata surya.</p>
+                </button>
+
+                <button onclick="selectVideoChapter(1)" id="chapter-btn-1" class="video-chapter-btn p-4 rounded-2xl bg-space-950/80 hover:bg-rose-500/10 border border-slate-800 hover:border-rose-500/40 text-left transition cursor-pointer">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Bab 02 • 05:35</span>
+                    <i class="fa-solid fa-play text-slate-500 text-xs"></i>
+                  </div>
+                  <h4 class="font-bold text-white text-sm leading-snug">Karakteristik Planet Dalam & Planet Luar</h4>
+                  <p class="text-[11px] text-slate-400 mt-1">Perbandingan planet Terestrial, Sabuk Asteroid & Jovian.</p>
+                </button>
+
+                <button onclick="selectVideoChapter(2)" id="chapter-btn-2" class="video-chapter-btn p-4 rounded-2xl bg-space-950/80 hover:bg-rose-500/10 border border-slate-800 hover:border-rose-500/40 text-left transition cursor-pointer">
+                  <div class="flex items-center justify-between mb-1.5">
+                    <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Bab 03 • 06:15</span>
+                    <i class="fa-solid fa-play text-slate-500 text-xs"></i>
+                  </div>
+                  <h4 class="font-bold text-white text-sm leading-snug">Dampak Rotasi & Revolusi Bumi</h4>
+                  <p class="text-[11px] text-slate-400 mt-1">Perubahan musim, zona waktu & gerak semu Matahari.</p>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right 4 Cols: Lembar Kerja Simak Video (Catatan Poin Penting Siswa) -->
+          <div class="lg:col-span-4 glass-card rounded-3xl p-6 border border-rose-500/20">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-2xl bg-rose-500/20 text-rose-400 flex items-center justify-center text-lg shrink-0">
+                <i class="fa-solid fa-pen-to-square"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-lg text-white leading-tight">Lembar Simak Video</h3>
+                <p class="text-xs text-slate-400">Checklist & catatan poin penting siswa</p>
+              </div>
+            </div>
+
+            <!-- Interactive Checklist -->
+            <div class="space-y-2.5 mb-5">
+              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-space-950/80 border border-slate-800 hover:border-rose-500/40 cursor-pointer transition">
+                <input type="checkbox" class="video-check mt-1 accent-rose-500 rounded cursor-pointer" onchange="saveVideoNotes()" />
+                <span class="text-xs text-slate-300 leading-relaxed">Saya memahami perbedaan proses pembentukan tata surya menurut <strong class="text-white">Teori Nebula</strong> dan <strong class="text-white">Planetesimal</strong>.</span>
+              </label>
+
+              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-space-950/80 border border-slate-800 hover:border-rose-500/40 cursor-pointer transition">
+                <input type="checkbox" class="video-check mt-1 accent-rose-500 rounded cursor-pointer" onchange="saveVideoNotes()" />
+                <span class="text-xs text-slate-300 leading-relaxed">Saya dapat membedakan ciri <strong class="text-white">Planet Terestrial</strong> (berbatu) dan <strong class="text-white">Planet Jovian</strong> (raksasa gas).</span>
+              </label>
+
+              <label class="flex items-start gap-2.5 p-3 rounded-xl bg-space-950/80 border border-slate-800 hover:border-rose-500/40 cursor-pointer transition">
+                <input type="checkbox" class="video-check mt-1 accent-rose-500 rounded cursor-pointer" onchange="saveVideoNotes()" />
+                <span class="text-xs text-slate-300 leading-relaxed">Saya mampu menjelaskan keterkaitan kemiringan sumbu Bumi <strong class="text-white">23,5°</strong> dengan pergantian musim.</span>
+              </label>
+            </div>
+
+            <!-- Student Summary Note Input -->
+            <div>
+              <label for="student-video-note" class="block text-xs font-bold uppercase tracking-wider text-rose-300 mb-2">
+                Ringkasan / Pertanyaan Siswa:
+              </label>
+              <textarea 
+                id="student-video-note" 
+                rows="4" 
+                placeholder="Tuliskan poin penting yang kamu temukan dari video atau pertanyaan untuk didiskusikan di kelas..." 
+                class="w-full bg-space-950 border border-slate-700 focus:border-rose-400 rounded-2xl p-3.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none transition resize-none"
+              ></textarea>
+              <div class="flex items-center justify-between mt-3">
+                <span id="note-saved-status" class="text-[11px] text-slate-400">Tersimpan otomatis di perangkat</span>
+                <button onclick="saveVideoNotes(true)" class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-bold transition cursor-pointer">
+                  Simpan Catatan
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAHAP 3: EKSPLORASI MATERI & SIMULASI SCRATCH                         -->
+    <!-- ===================================================================== -->
+    <section id="tahap-3" class="py-14 sm:py-20 border-t border-slate-800/80 bg-space-900/30 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+          <div>
+            <div class="inline-flex items-center gap-2 text-amber-400 font-semibold text-xs sm:text-sm uppercase tracking-wider mb-2">
+              <i class="fa-solid fa-atom"></i>
+              Tahap 03 • Eksplorasi Materi Inti & Simulasi
+            </div>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">
+              Dinamika Tata Surya & Media <span class="text-amber-400">Scratch</span>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">
+              Pelajari ringkasan konsep Geografi Kelas X di bawah ini, lalu eksplorasi simulasi interaktif berbasis proyek Scratch.
+            </p>
+          </div>
+
+          <button id="btn-complete-3" onclick="toggleStageComplete(3)" class="self-start md:self-auto px-4 py-2.5 rounded-xl border border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300 text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
+            <i class="fa-regular fa-circle-check"></i>
+            <span>Tandai Tahap 3 Selesai</span>
+          </button>
+        </div>
+
+        <!-- RINGKASAN MATERI GEOGRAFI KELAS X (TABS) -->
+        <div class="glass-card rounded-3xl p-5 sm:p-8 border border-slate-700/70 mb-10">
+          <!-- Tab Buttons -->
+          <div class="flex flex-wrap gap-2 border-b border-slate-800 pb-4 mb-6" role="tablist">
+            <button onclick="switchMateriTab('teori')" id="tab-btn-teori" class="materi-tab-btn px-4 py-2.5 rounded-xl bg-amber-500 text-space-950 font-bold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer">
+              <i class="fa-solid fa-hurricane"></i>
+              1. Teori Pembentukan
+            </button>
+            <button onclick="switchMateriTab('planet')" id="tab-btn-planet" class="materi-tab-btn px-4 py-2.5 rounded-xl bg-space-950 text-slate-300 hover:text-white border border-slate-700 font-semibold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer">
+              <i class="fa-solid fa-globe"></i>
+              2. Klasifikasi Planet
+            </button>
+            <button onclick="switchMateriTab('bumi')" id="tab-btn-bumi" class="materi-tab-btn px-4 py-2.5 rounded-xl bg-space-950 text-slate-300 hover:text-white border border-slate-700 font-semibold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer">
+              <i class="fa-solid fa-compass"></i>
+              3. Rotasi & Revolusi Bumi
+            </button>
+          </div>
+
+          <!-- Tab 1 Content: Teori Pembentukan -->
+          <div id="materi-panel-teori" class="materi-panel grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div class="p-5 rounded-2xl bg-space-950/80 border border-slate-800 hover:border-cyan-500/40 transition">
+              <div class="w-10 h-10 rounded-xl bg-cyan-500/15 text-cyan-400 flex items-center justify-center mb-3">
+                <i class="fa-solid fa-cloud-meatball text-lg"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-1">Teori Nebula (Kabut)</h3>
+              <p class="text-xs text-cyan-300 font-medium mb-2">Immanuel Kant & P.S. Laplace</p>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Tata surya berasal dari kabut gas dan debu raksasa yang berputar lambat. Akibat pendinginan dan gravitasi, kabut menyusut, memadat di pusat menjadi Matahari, dan cincin gas di tepinya membentuk planet.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-space-950/80 border border-slate-800 hover:border-amber-500/40 transition">
+              <div class="w-10 h-10 rounded-xl bg-amber-500/15 text-amber-400 flex items-center justify-center mb-3">
+                <i class="fa-solid fa-meteor text-lg"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-1">Teori Planetesimal</h3>
+              <p class="text-xs text-amber-300 font-medium mb-2">Chamberlin & Forest R. Moulton</p>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Sebuah bintang besar melintas dekat Matahari sehingga gravitasinya menarik sebagian materi Matahari keluar. Materi tersebut mendingin menjadi gumpalan padat kecil (planetesimal) yang saling bergabung menjadi planet.
+              </p>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-space-950/80 border border-slate-800 hover:border-purple-500/40 transition">
+              <div class="w-10 h-10 rounded-xl bg-purple-500/15 text-purple-400 flex items-center justify-center mb-3">
+                <i class="fa-solid fa-water text-lg"></i>
+              </div>
+              <h3 class="font-display font-bold text-lg text-white mb-1">Teori Pasang Surut Gas</h3>
+              <p class="text-xs text-purple-300 font-medium mb-2">Sir James Jeans & Harold Jeffreys</p>
+              <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                Bintang raksasa mendekati Matahari dan menimbulkan gelombang pasang gas berbentuk cerutu raksasa (tebal di tengah, runcing di kedua ujung) yang terputus-putus dan memadat menjadi planet.
+              </p>
+            </div>
+          </div>
+
+          <!-- Tab 2 Content: Klasifikasi Planet -->
+          <div id="materi-panel-planet" class="materi-panel hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-6 rounded-2xl bg-gradient-to-br from-space-950 to-amber-950/20 border border-amber-500/30">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display font-bold text-lg text-amber-300">Planet Dalam (Terestrial)</h3>
+                <span class="text-xs px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 font-semibold">Berbatu & Padat</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 mb-4">
+                Terletak di antara Matahari dan Sabuk Asteroid. Memiliki ukuran relatif kecil, permukaan padat berbatu/logam, serta sedikit atau tanpa satelit.
+              </p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                <div class="p-2.5 rounded-xl bg-space-900 border border-slate-700">
+                  <div class="w-4 h-4 rounded-full bg-slate-400 mx-auto mb-1"></div>
+                  <span class="text-xs font-bold text-white block">Merkurius</span>
+                  <span class="text-[10px] text-slate-400">57,9 jt km</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-space-900 border border-slate-700">
+                  <div class="w-4 h-4 rounded-full bg-amber-300 mx-auto mb-1"></div>
+                  <span class="text-xs font-bold text-white block">Venus</span>
+                  <span class="text-[10px] text-slate-400">108,2 jt km</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-space-900 border border-cyan-500/50">
+                  <div class="w-4 h-4 rounded-full bg-sky-400 mx-auto mb-1"></div>
+                  <span class="text-xs font-bold text-cyan-300 block">Bumi</span>
+                  <span class="text-[10px] text-slate-400">149,6 jt km</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-space-900 border border-slate-700">
+                  <div class="w-4 h-4 rounded-full bg-rose-500 mx-auto mb-1"></div>
+                  <span class="text-xs font-bold text-white block">Mars</span>
+                  <span class="text-[10px] text-slate-400">227,9 jt km</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-gradient-to-br from-space-950 to-indigo-950/30 border border-indigo-500/30">
+              <div class="flex items-center justify-between mb-3">
+                <h3 class="font-display font-bold text-lg text-indigo-300">Planet Luar (Jovian)</h3>
+                <span class="text-xs px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300 font-semibold">Raksasa Gas & Es</span>
+              </div>
+              <p class="text-xs sm:text-sm text-slate-300 mb-4">
+                Terletak di luar Sabuk Asteroid. Berukuran sangat besar, tersusun atas gas hidrogen, helium, dan es, memiliki cincin serta banyak satelit alami.
+              </p>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+                <div class="p-2.5 rounded-xl bg-space-900 border border-slate-700">
+                  <div class="w-5 h-5 rounded-full bg-orange-300 mx-auto mb-1"></div>
+                  <span class="text-xs font-bold text-white block">Jupiter</span>
+                  <span class="text-[10px] text-slate-400">778,5 jt km</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-space-900 border border-slate-700">
+                  <div class="w-5 h-5 rounded-full bg-yellow-200 mx-auto mb-1"></div>
+                  <span class="text-xs font-bold text-white block">Saturnus</span>
+                  <span class="text-[10px] text-slate-400">1,43 mlyr km</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-space-900 border border-slate-700">
+                  <div class="w-4 h-4 rounded-full bg-cyan-300 mx-auto mb-1"></div>
+                  <span class="text-xs font-bold text-white block">Uranus</span>
+                  <span class="text-[10px] text-slate-400">2,87 mlyr km</span>
+                </div>
+                <div class="p-2.5 rounded-xl bg-space-900 border border-slate-700">
+                  <div class="w-4 h-4 rounded-full bg-blue-500 mx-auto mb-1"></div>
+                  <span class="text-xs font-bold text-white block">Neptunus</span>
+                  <span class="text-[10px] text-slate-400">4,50 mlyr km</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tab 3 Content: Rotasi & Revolusi -->
+          <div id="materi-panel-bumi" class="materi-panel hidden grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-5 rounded-2xl bg-space-950/80 border border-cyan-500/25">
+              <h3 class="font-display font-bold text-lg text-cyan-300 mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-rotate"></i> Dampak Rotasi Bumi (23 Jam 56 Menit)
+              </h3>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i> Terjadinya pergantian siang dan malam.</li>
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i> Perbedaan zona waktu (setiap 15° bujur berselisih 1 jam; Indonesia terbagi WIB, WITA, WIT).</li>
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i> Gerak semu harian Matahari dari Timur ke Barat.</li>
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-cyan-400 mt-1"></i> Pembelokan arah angin dan arus laut (Efek Coriolis).</li>
+              </ul>
+            </div>
+
+            <div class="p-5 rounded-2xl bg-space-950/80 border border-amber-500/25">
+              <h3 class="font-display font-bold text-lg text-amber-300 mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-sun"></i> Dampak Revolusi Bumi (365,25 Hari)
+              </h3>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-300">
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-amber-400 mt-1"></i> Pergantian musim di belahan Bumi Utara dan Selatan (akibat kemiringan sumbu 23,5°).</li>
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-amber-400 mt-1"></i> Perbedaan lamanya waktu siang dan malam di lintang tinggi.</li>
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-amber-400 mt-1"></i> Gerak semu tahunan Matahari antara 23,5° LU dan 23,5° LS.</li>
+                <li class="flex items-start gap-2"><i class="fa-solid fa-check text-amber-400 mt-1"></i> Terlihatnya rasi bintang yang berbeda setiap bulan.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- INTEGRASI SCRATCH INTERAKTIF -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Left: Scratch Embed / Built-in HTML5 Solar System Canvas -->
+          <div id="scratch-container" class="lg:col-span-8 glass-card rounded-3xl overflow-hidden border border-amber-500/30 shadow-2xl">
+            <!-- Input URL Scratch Bar -->
+            <div class="p-4 bg-space-950/90 border-b border-slate-800 flex flex-col sm:flex-row gap-2.5 items-stretch sm:items-center">
+              <div class="flex items-center gap-2 text-amber-400 font-bold text-xs sm:text-sm shrink-0">
+                <i class="fa-solid fa-cat"></i>
+                <span>Link Proyek Scratch:</span>
+              </div>
+              <input 
+                type="text" 
+                id="input-scratch-url" 
+                value="https://scratch.mit.edu/projects/1443969240"
+                placeholder="Contoh: https://scratch.mit.edu/projects/123456789" 
+                class="flex-1 bg-space-900 border border-slate-700 focus:border-amber-400 rounded-xl px-3.5 py-2 text-xs sm:text-sm text-white placeholder-slate-500 outline-none"
+              />
+              <div class="flex gap-2 shrink-0">
+                <button onclick="applyScratchUrl()" class="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-space-950 font-bold text-xs sm:text-sm transition cursor-pointer">
+                  Muat Scratch
+                </button>
+                <button onclick="toggleElementFullscreen('scratch-container')" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 text-xs sm:text-sm transition cursor-pointer" title="Layar Penuh">
+                  <i class="fa-solid fa-expand"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Status Bar -->
+            <div class="px-4 py-2 bg-space-900/90 border-b border-slate-800 flex items-center justify-between text-xs">
+              <span id="scratch-status-label" class="text-slate-400">
+                <i class="fa-solid fa-circle-play text-amber-400 mr-1.5"></i>Proyek Scratch Interaktif Aktif (ID: 1443969240)
+              </span>
+              <button id="btn-reset-scratch" onclick="resetScratchDemo()" class="text-amber-400 hover:underline cursor-pointer">
+                Gunakan Simulasi Bawaan
+              </button>
+            </div>
+
+            <!-- Scratch Iframe Wrapper -->
+            <div id="scratch-iframe-wrapper" class="w-full aspect-[4/3] min-h-[400px] bg-space-950">
+              <iframe id="scratch-iframe" src="https://scratch.mit.edu/projects/1443969240/embed" allowtransparency="true" class="w-full h-full border-0" scrolling="no" allowfullscreen title="Media Pembelajaran Scratch Tata Surya"></iframe>
+            </div>
+
+            <!-- Built-in Interactive Solar System Canvas (Fallback jika Scratch belum ditempel) -->
+            <div id="scratch-demo-wrapper" class="hidden relative w-full h-[430px] sm:h-[490px] bg-space-950 flex flex-col">
+              <canvas id="solar-canvas" class="w-full h-full block cursor-pointer"></canvas>
+
+              <!-- Planet Info Overlay HUD -->
+              <div id="planet-hud" class="absolute top-4 left-4 right-4 sm:right-auto sm:w-72 glass-card p-3.5 rounded-2xl border border-cyan-500/30 pointer-events-none">
+                <div class="flex items-center gap-2 mb-1">
+                  <span id="hud-planet-dot" class="w-3 h-3 rounded-full bg-amber-400"></span>
+                  <h4 id="hud-planet-name" class="font-display font-bold text-sm text-white">Klik Planet pada Orbit</h4>
+                </div>
+                <p id="hud-planet-desc" class="text-xs text-slate-300 leading-relaxed">
+                  Arahkan dan klik salah satu planet yang mengorbit Matahari untuk melihat karakteristik geografinya.
+                </p>
+              </div>
+
+              <!-- Canvas Controls Bottom Bar -->
+              <div class="absolute bottom-4 left-4 right-4 flex flex-wrap items-center justify-between gap-2 glass-card px-4 py-2.5 rounded-2xl border border-slate-700/80">
+                <div class="flex items-center gap-2">
+                  <button onclick="toggleSolarPause()" id="btn-solar-pause" class="px-3 py-1.5 rounded-lg bg-amber-500 text-space-950 font-bold text-xs flex items-center gap-1.5 cursor-pointer">
+                    <i class="fa-solid fa-pause"></i> Jeda Orbit
+                  </button>
+                  <button onclick="toggleSolarLabels()" class="px-3 py-1.5 rounded-lg bg-space-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-600 cursor-pointer">
+                    Label Nama
+                  </button>
+                  <button onclick="toggleSolarOrbits()" class="px-3 py-1.5 rounded-lg bg-space-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-600 cursor-pointer">
+                    Garis Orbit
+                  </button>
+                </div>
+                <div class="flex items-center gap-2 text-xs text-slate-300">
+                  <span>Kecepatan:</span>
+                  <input type="range" id="solar-speed" min="0.2" max="3" step="0.2" value="1" class="w-20 sm:w-28 accent-amber-400 cursor-pointer" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Panduan Aktivitas Siswa & Misi Eksplorasi -->
+          <div class="lg:col-span-4 glass-card rounded-3xl p-6 border border-amber-500/20">
+            <div class="flex items-center gap-3 mb-4">
+              <div class="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-lg">
+                <i class="fa-solid fa-clipboard-list"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-lg text-white">Panduan Eksplorasi</h3>
+                <p class="text-xs text-slate-400">Langkah penggunaan media Scratch</p>
+              </div>
+            </div>
+
+            <ol class="space-y-3.5 text-xs sm:text-sm text-slate-300 mb-6">
+              <li class="flex gap-3 p-3 rounded-xl bg-space-950/70 border border-slate-800">
+                <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">1</span>
+                <span>Klik ikon <strong>Bendera Hijau</strong> pada layar proyek Scratch untuk memulai animasi simulasi.</span>
+              </li>
+              <li class="flex gap-3 p-3 rounded-xl bg-space-950/70 border border-slate-800">
+                <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">2</span>
+                <span>Amati perbedaan <strong>kecepatan revolusi</strong> antara planet yang dekat dengan Matahari dan yang jauh.</span>
+              </li>
+              <li class="flex gap-3 p-3 rounded-xl bg-space-950/70 border border-slate-800">
+                <span class="w-6 h-6 rounded-full bg-amber-500/20 text-amber-400 font-bold text-xs flex items-center justify-center shrink-0">3</span>
+                <span>Catat informasi mengenai ciri fisik, kala rotasi, dan kala revolusi tiap planet sebagai bekal evaluasi.</span>
+              </li>
+            </ol>
+
+            <div class="p-4 rounded-2xl bg-indigo-950/50 border border-indigo-500/30">
+              <p class="text-xs text-indigo-200 leading-relaxed">
+                <i class="fa-solid fa-lightbulb text-amber-400 mr-1.5"></i>
+                <strong>Tips untuk Guru:</strong> Anda cukup menempelkan link biasa seperti <code class="text-cyan-300">scratch.mit.edu/projects/ID</code>, sistem akan otomatis mengubahnya menjadi format <em>embed</em> interaktif.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- TAHAP 4: EVALUASI & KUIS GAMIFIKASI (INTEGRASI GENIALLY)              -->
+    <!-- ===================================================================== -->
+    <section id="tahap-4" class="py-14 sm:py-20 border-t border-slate-800/80 relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+          <div>
+            <div class="inline-flex items-center gap-2 text-purple-400 font-semibold text-xs sm:text-sm uppercase tracking-wider mb-2">
+              <i class="fa-solid fa-gamepad"></i>
+              Tahap 04 • Evaluasi & Kuis Gamifikasi
+            </div>
+            <h2 class="font-display text-2xl sm:text-4xl font-bold text-white">
+              Misi Evaluasi Interaktif <span class="text-purple-400">Genially</span>
+            </h2>
+            <p class="text-slate-300 text-sm sm:text-base mt-2 max-w-2xl">
+              Uji pemahamanmu tentang materi Tata Surya Kelas X melalui kuis gamifikasi dan presentasi interaktif Genially.
+            </p>
+          </div>
+
+          <button id="btn-complete-4" onclick="toggleStageComplete(4)" class="self-start md:self-auto px-4 py-2.5 rounded-xl border border-purple-500/40 bg-purple-500/10 hover:bg-purple-500/20 text-purple-300 text-sm font-semibold flex items-center gap-2 transition cursor-pointer">
+            <i class="fa-regular fa-circle-check"></i>
+            <span>Tandai Tahap 4 Selesai</span>
+          </button>
+        </div>
+
+        <!-- Genially URL Control Bar -->
+        <div class="glass-card rounded-2xl p-4 sm:p-5 mb-6 border border-purple-500/25">
+          <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center">
+            <div class="flex items-center gap-2.5 text-purple-300 font-semibold text-sm shrink-0">
+              <i class="fa-solid fa-wand-magic-sparkles"></i>
+              <span>Tautan Genially:</span>
+            </div>
+            <input 
+              type="text" 
+              id="input-genially-url" 
+              value="https://view.genially.com/6b0e429a8566333f545fc753"
+              placeholder="Tempel link Genially (contoh: https://view.genially.com/... atau kode embed)" 
+              class="flex-1 bg-space-950/90 border border-slate-700 focus:border-purple-400 rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition"
+            />
+            <div class="flex flex-wrap sm:flex-nowrap gap-2">
+              <button onclick="applyGeniallyUrl()" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm transition cursor-pointer flex items-center justify-center gap-2">
+                <i class="fa-solid fa-play"></i>
+                Tampilkan
+              </button>
+              <a id="btn-genially-newtab" href="https://view.genially.com/6b0e429a8566333f545fc753" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-sm border border-slate-600 transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                Tab Baru
+              </a>
+              <button onclick="toggleElementFullscreen('genially-container')" class="flex-1 sm:flex-initial px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium text-sm border border-slate-600 transition cursor-pointer flex items-center justify-center gap-2">
+                <i class="fa-solid fa-expand"></i>
+                Layar Penuh
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Genially Display Area OR Built-in Quick Quiz -->
+        <div id="genially-container" class="glass-card rounded-3xl overflow-hidden border border-purple-500/25 shadow-2xl">
+          <!-- Top Status Bar -->
+          <div class="bg-space-950/90 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+            <span id="genially-status-label" class="text-xs text-slate-400 font-medium">
+              <i class="fa-solid fa-wand-magic-sparkles text-purple-400 mr-1.5"></i>Media Evaluasi Genially Aktif (ID: 6b0e429a8566333f545fc753)
+            </span>
+            <button id="btn-reset-genially" onclick="resetGeniallyDemo()" class="text-xs text-purple-400 hover:underline cursor-pointer">
+              Gunakan Kuis Bawaan
+            </button>
+          </div>
+
+          <!-- Genially Official Embed Wrapper -->
+          <div id="genially-official-wrapper" class="w-full bg-space-950">
+            <div class="container-wrapper-genially" style="position: relative; min-height: 400px; max-width: 100%;">
+              <video class="loader-genially" autoplay="autoplay" loop="loop" playsinline="playsInline" muted="muted" style="position: absolute;top: 45%;left: 50%;transform: translate(-50%, -50%);width: 80px;height: 80px;margin-bottom: 10%">
+                <source src="https://static.genially.com/resources/loader-default-rebranding.mp4" type="video/mp4" />
+                Your browser does not support the video tag.
+              </video>
+              <div id="6b0e429a8566333f545fc753" class="genially-embed" style="margin: 0px auto; position: relative; height: auto; width: 100%;"></div>
+            </div>
+          </div>
+
+          <!-- Genially Custom Iframe Wrapper (Untuk link Genially tambahan dari input) -->
+          <div id="genially-iframe-wrapper" class="hidden w-full aspect-video min-h-[450px] max-h-[680px] bg-space-950">
+            <iframe id="genially-iframe" src="" class="w-full h-full border-0" allowfullscreen="true" allowscriptaccess="always" scrolling="yes" title="Evaluasi Genially Tata Surya"></iframe>
+          </div>
+          </div>
+        </div>
+
+        <!-- Genially Display Area OR Built-in Quick Quiz -->
+        <div id="genially-container" class="glass-card rounded-3xl overflow-hidden border border-purple-500/25 shadow-2xl">
+          <!-- Top Status Bar -->
+          <div class="bg-space-950/90 px-4 py-3 border-b border-slate-800 flex items-center justify-between">
+            <span id="genially-status-label" class="text-xs text-slate-400 font-medium">
+              <i class="fa-solid fa-wand-magic-sparkles text-purple-400 mr-1.5"></i>Media Evaluasi Genially Aktif
+            </span>
+            <button id="btn-reset-genially" onclick="resetGeniallyDemo()" class="text-xs text-purple-400 hover:underline cursor-pointer">
+              Gunakan Kuis Bawaan
+            </button>
+          </div>
+
+          <!-- Genially Iframe Wrapper -->
+          <div id="genially-iframe-wrapper" class="w-full aspect-video min-h-[450px] max-h-[680px] bg-space-950">
+            <iframe id="genially-iframe" src="https://view.genially.com/6b06e259c5867698b09a0ee0" class="w-full h-full border-0" allowfullscreen="true" allowscriptaccess="always" scrolling="yes" title="Evaluasi Genially Tata Surya"></iframe>
+          </div>
+
+          <!-- Built-in Gamified Space Quiz (Fallback / Preview) -->
+          <div id="genially-demo-wrapper" class="hidden p-6 sm:p-10 bg-gradient-to-br from-space-900 via-space-950 to-purple-950/40">
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-3 py-1 rounded-full bg-purple-500/20 text-purple-300 text-xs font-bold border border-purple-500/30">
+                  Misi Kuis Cepat • Geografi Kelas X (5 Soal)
+                </span>
+                <span id="quiz-score-display" class="text-sm font-bold text-amber-400">Skor: 0 / 500</span>
+              </div>
+
+              <div id="quiz-box">
+                <p id="quiz-progress-text" class="text-xs text-slate-400 uppercase tracking-wider font-semibold mb-2">Pertanyaan 1 dari 5</p>
+                <h3 id="quiz-question" class="font-display text-lg sm:text-2xl font-bold text-white mb-6">
+                  Teori pembentukan tata surya yang dikemukakan oleh Immanuel Kant dan Pierre-Simon Laplace menyatakan bahwa tata surya berasal dari...
+                </h3>
+
+                <div id="quiz-options" class="space-y-3">
+                  <!-- Options injected by JS -->
+                </div>
+
+                <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-2xl text-sm"></div>
+
+                <div class="mt-6 flex justify-end">
+                  <button id="btn-next-quiz" onclick="nextQuizQuestion()" class="hidden px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm transition cursor-pointer">
+                    Pertanyaan Berikutnya <i class="fa-solid fa-arrow-right ml-1.5"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-slate-800/80 bg-space-950 py-8 mt-12 pb-24 lg:pb-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div>
+        <p class="font-display font-bold text-white text-sm">ASTROGEO X • Media Pembelajaran Geografi SMA Kelas X</p>
+        <p class="text-xs text-slate-400 mt-1">Integrasi Mentimeter, Video Audio-Visual, Scratch, dan Genially untuk Pembelajaran Interaktif Fase E.</p>
+      </div>
+      <button onclick="openSettingsModal()" class="text-xs text-cyan-400 hover:text-cyan-300 font-semibold flex items-center gap-1.5 cursor-pointer">
+        <i class="fa-solid fa-gear"></i> Kelola Tautan Pembelajaran
+      </button>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- BOTTOM NAVIGATION BAR KHUSUS VERSI HP / MOBILE                        -->
+  <!-- ===================================================================== -->
+  <nav id="mobile-bottom-nav" class="fixed bottom-0 inset-x-0 z-40 lg:hidden glass-card border-t border-cyan-500/30 px-2 py-2 shadow-2xl">
+    <div class="max-w-md mx-auto grid grid-cols-5 gap-1 text-center">
+      <a href="#beranda" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-300 hover:text-white hover:bg-white/10 transition">
+        <i class="fa-solid fa-house text-sm mb-0.5 text-sky-400"></i>
+        <span class="text-[10px] font-semibold">Beranda</span>
+      </a>
+      <a href="#tahap-1" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-300 hover:text-cyan-300 hover:bg-white/10 transition">
+        <i class="fa-solid fa-comments text-sm mb-0.5 text-cyan-400"></i>
+        <span class="text-[10px] font-semibold">1. Menti</span>
+      </a>
+      <a href="#tahap-2" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-300 hover:text-rose-300 hover:bg-white/10 transition">
+        <i class="fa-solid fa-circle-play text-sm mb-0.5 text-rose-400"></i>
+        <span class="text-[10px] font-semibold">2. Video</span>
+      </a>
+      <a href="#tahap-3" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-300 hover:text-amber-300 hover:bg-white/10 transition">
+        <i class="fa-solid fa-cat text-sm mb-0.5 text-amber-400"></i>
+        <span class="text-[10px] font-semibold">3. Scratch</span>
+      </a>
+      <a href="#tahap-4" class="flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-300 hover:text-purple-300 hover:bg-white/10 transition">
+        <i class="fa-solid fa-trophy text-sm mb-0.5 text-purple-400"></i>
+        <span class="text-[10px] font-semibold">4. Genially</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL PANEL PENGATURAN LINK GURU / PENGEMBANG (LOCALSTORAGE)          -->
+  <!-- ===================================================================== -->
+  <div id="settings-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-space-950/80 backdrop-blur-md">
+    <div class="glass-card w-full max-w-xl rounded-3xl border border-cyan-500/30 shadow-2xl overflow-hidden">
+      <!-- Modal Header -->
+      <div class="px-6 py-5 bg-space-900/90 border-b border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-indigo-600/30 text-indigo-400 flex items-center justify-center">
+            <i class="fa-solid fa-sliders"></i>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-white">Panel Pengaturan Link Media</h3>
+            <p class="text-xs text-slate-400">Simpan keempat tautan media pembelajaran secara otomatis di browser</p>
+          </div>
+        </div>
+        <button onclick="closeSettingsModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center justify-center cursor-pointer">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body -->
+      <div class="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+        <!-- Input 1: Mentimeter -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-bold uppercase tracking-wider text-cyan-400">
+              1. Link / Kode Embed Mentimeter (Tahap Pengantar)
+            </label>
+            <span id="status-badge-menti" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">Mode Bawaan</span>
+          </div>
+          <input type="text" id="modal-menti-input" placeholder="https://www.menti.com/al..." class="w-full bg-space-950 border border-slate-700 focus:border-cyan-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+        </div>
+
+        <!-- Input 2: Video YouTube / Google Drive -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-bold uppercase tracking-wider text-rose-400">
+              2. Link Video Pembelajaran (YouTube / Google Drive)
+            </label>
+            <span id="status-badge-video" class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Video Default Aktif</span>
+          </div>
+          <input type="text" id="modal-video-input" placeholder="https://youtu.be/... atau https://drive.google.com/file/d/.../view" class="w-full bg-space-950 border border-slate-700 focus:border-rose-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+          <p class="text-[11px] text-slate-400 mt-1">Otomatis mengonversi link YouTube biasa maupun Google Drive video menjadi mode pemutar embed.</p>
+        </div>
+
+        <!-- Input 3: Scratch -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-bold uppercase tracking-wider text-amber-400">
+              3. Link Proyek Scratch (Tahap Eksplorasi)
+            </label>
+            <span id="status-badge-scratch" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">Mode Bawaan</span>
+          </div>
+          <input type="text" id="modal-scratch-input" placeholder="https://scratch.mit.edu/projects/123456789" class="w-full bg-space-950 border border-slate-700 focus:border-amber-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+        </div>
+
+        <!-- Input 4: Genially -->
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="text-xs font-bold uppercase tracking-wider text-purple-400">
+              4. Link Presentasi / Kuis Genially (Tahap Evaluasi)
+            </label>
+            <span id="status-badge-genially" class="text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400">Mode Bawaan</span>
+          </div>
+          <input type="text" id="modal-genially-input" placeholder="https://view.genially.com/..." class="w-full bg-space-950 border border-slate-700 focus:border-purple-400 rounded-xl px-4 py-2.5 text-sm text-white outline-none" />
+        </div>
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="px-6 py-4 bg-space-900/90 border-t border-slate-800 flex flex-wrap items-center justify-between gap-3">
+        <button onclick="clearAllSavedLinks()" class="px-4 py-2 rounded-xl text-xs font-semibold text-rose-400 hover:bg-rose-500/10 border border-rose-500/30 transition cursor-pointer">
+          Reset Default
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="closeSettingsModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-slate-300 hover:bg-slate-800 transition cursor-pointer">
+            Batal
+          </button>
+          <button onclick="saveSettingsFromModal()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 to-indigo-600 hover:from-cyan-400 hover:to-indigo-500 text-white font-bold text-xs sm:text-sm shadow-lg transition cursor-pointer">
+            Simpan & Terapkan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT LOGIC: EMBED CONVERTER, VIDEO PLAYER, CANVAS & QUIZ        -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. TOAST NOTIFICATION & URL EXTRACTOR HELPERS
+    // -----------------------------------------------------------------------
+    const DEFAULT_SCRATCH_URL = 'https://scratch.mit.edu/projects/1443969240';
+    const DEFAULT_GENIALLY_URL = 'https://view.genially.com/6b0e429a8566333f545fc753';
+
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      if (!container) return;
+
+      const colorMap = {
+        success: 'border-emerald-500/50 bg-space-900/95 text-emerald-300',
+        error: 'border-rose-500/50 bg-space-900/95 text-rose-300',
+        info: 'border-cyan-500/50 bg-space-900/95 text-cyan-300'
+      };
+      const iconMap = {
+        success: 'fa-circle-check text-emerald-400',
+        error: 'fa-circle-exclamation text-rose-400',
+        info: 'fa-circle-info text-cyan-400'
+      };
+
+      const toast = document.createElement('div');
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl border shadow-xl backdrop-blur-md text-xs sm:text-sm font-medium flex items-center gap-2.5 transition-all duration-300 ${colorMap[type] || colorMap.info}`;
+      toast.innerHTML = `<i class="fa-solid ${iconMap[type] || iconMap.info}"></i><span>${message}</span>`;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transform = 'translateY(8px)';
+        setTimeout(() => toast.remove(), 300);
+      }, 3200);
+    }
+
+    function extractUrlFromInput(rawInput) {
+      if (!rawInput) return '';
+      const trimmed = rawInput.trim();
+      const srcMatch = trimmed.match(/src=["']([^"']+)["']/i);
+      if (srcMatch && srcMatch[1]) {
+        return srcMatch[1].trim();
+      }
+      return trimmed;
+    }
+
+    function updateSettingsBadges() {
+      const hasMenti = !!localStorage.getItem('astrogeo_menti_url');
+      const hasVideo = !!localStorage.getItem('astrogeo_video_url');
+      const hasScratch = !!localStorage.getItem('astrogeo_scratch_url');
+      const hasGenially = !!localStorage.getItem('astrogeo_genially_url');
+
+      const setBadge = (id, active, activeText, defaultText) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (active) {
+          el.className = 'text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold';
+          el.textContent = activeText;
+        } else {
+          el.className = 'text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300';
+          el.textContent = defaultText;
+        }
+      };
+
+      const mentiBadge = document.getElementById('status-badge-menti');
+      if (mentiBadge) {
+        mentiBadge.className = hasMenti
+          ? 'text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-semibold'
+          : 'text-[10px] px-2 py-0.5 rounded bg-slate-800 text-slate-400';
+        mentiBadge.textContent = hasMenti ? 'Link Kustom Aktif' : 'Mode Bawaan';
+      }
+
+      setBadge('status-badge-video', hasVideo, 'Link Kustom Aktif', 'Video Default Aktif');
+      setBadge('status-badge-scratch', hasScratch, 'Link Kustom Aktif', 'Proyek Default Aktif');
+      setBadge('status-badge-genially', hasGenially, 'Link Kustom Aktif', 'Evaluasi Default Aktif');
+    }
+
+    // -----------------------------------------------------------------------
+    // 2. MENTIMETER, VIDEO, SCRATCH & GENIALLY EMBED HANDLERS
+    // -----------------------------------------------------------------------
+    function applyMentimeterUrl(customUrl = null, silent = false) {
+      const inputEl = document.getElementById('input-menti-url');
+      const raw = customUrl !== null ? customUrl : inputEl.value;
+      const url = extractUrlFromInput(raw);
+
+      if (!url) {
+        if (!silent) showToast('Masukkan tautan Mentimeter terlebih dahulu.', 'error');
+        return;
+      }
+
+      inputEl.value = url;
+      document.getElementById('menti-iframe').src = url;
+      document.getElementById('btn-menti-newtab').href = url;
+      document.getElementById('menti-iframe-wrapper').classList.remove('hidden');
+      document.getElementById('menti-demo-wrapper').classList.add('hidden');
+      document.getElementById('btn-reset-menti').classList.remove('hidden');
+      document.getElementById('menti-status-label').textContent = 'Terhubung ke Mentimeter Live';
+
+      localStorage.setItem('astrogeo_menti_url', url);
+      updateSettingsBadges();
+      if (!silent) showToast('Tautan Mentimeter berhasil dimuat!', 'success');
+    }
+
+    function resetMentimeterDemo() {
+      document.getElementById('menti-iframe').src = '';
+      document.getElementById('menti-iframe-wrapper').classList.add('hidden');
+      document.getElementById('menti-demo-wrapper').classList.remove('hidden');
+      document.getElementById('btn-reset-menti').classList.add('hidden');
+      document.getElementById('input-menti-url').value = '';
+      document.getElementById('menti-status-label').textContent = 'Mode Simulasi Pengantar Bawaan (Siap dihubungkan ke Mentimeter)';
+      localStorage.removeItem('astrogeo_menti_url');
+      updateSettingsBadges();
+      showToast('Kembali ke simulasi Mentimeter bawaan.', 'info');
+    }
+
+    function convertVideoToEmbedUrl(url) {
+      const cleanUrl = extractUrlFromInput(url);
+      if (!cleanUrl) return { embedUrl: '', watchUrl: '' };
+
+      // YouTube patterns (watch?v=, youtu.be/, shorts/, embed/)
+      const ytMatch = cleanUrl.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (ytMatch && ytMatch[1]) {
+        return {
+          embedUrl: `https://www.youtube.com/embed/${ytMatch[1]}?rel=0`,
+          watchUrl: `https://www.youtube.com/watch?v=${ytMatch[1]}`
+        };
+      }
+
+      // Google Drive patterns (/file/d/ID/view or ?id=ID)
+      const gdriveMatch = cleanUrl.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([a-zA-Z0-9_-]+)/);
+      if (gdriveMatch && gdriveMatch[1]) {
+        return {
+          embedUrl: `https://drive.google.com/file/d/${gdriveMatch[1]}/preview`,
+          watchUrl: `https://drive.google.com/file/d/${gdriveMatch[1]}/view`
+        };
+      }
+
+      return { embedUrl: cleanUrl, watchUrl: cleanUrl };
+    }
+
+    const videoChapters = [
+      {
+        title: 'Bab 1: Proses Terbentuknya Tata Surya (Teori Nebula & Planetesimal)',
+        embedUrl: 'https://www.youtube.com/embed/libKVRa01L8?si=mgyJFXm1XdCMMo-q',
+        watchUrl: 'https://www.youtube.com/watch?v=libKVRa01L8'
+      },
+      {
+        title: 'Bab 2: Karakteristik Planet Dalam (Terestrial) & Planet Luar (Jovian)',
+        embedUrl: 'https://www.youtube.com/embed/libKVRa01L8?si=mgyJFXm1XdCMMo-q&start=95',
+        watchUrl: 'https://www.youtube.com/watch?v=libKVRa01L8&t=95s'
+      },
+      {
+        title: 'Bab 3: Dampak Rotasi & Revolusi Bumi Terhadap Kehidupan',
+        embedUrl: 'https://www.youtube.com/embed/l64YwNl1wr0?rel=0',
+        watchUrl: 'https://www.youtube.com/watch?v=l64YwNl1wr0'
+      }
+    ];
+
+    function selectVideoChapter(index) {
+      const chapter = videoChapters[index];
+      if (!chapter) return;
+
+      document.getElementById('video-iframe').src = chapter.embedUrl;
+      document.getElementById('btn-video-newtab').href = chapter.watchUrl;
+      document.getElementById('video-status-label').innerHTML = `<i class="fa-solid fa-circle-play text-rose-400 mr-1.5"></i>${chapter.title}`;
+
+      document.querySelectorAll('.video-chapter-btn').forEach((btn, idx) => {
+        if (idx === index) {
+          btn.className = 'video-chapter-btn p-4 rounded-2xl bg-rose-500/15 border border-rose-400 text-left transition cursor-pointer';
+        } else {
+          btn.className = 'video-chapter-btn p-4 rounded-2xl bg-space-950/80 hover:bg-rose-500/10 border border-slate-800 hover:border-rose-500/40 text-left transition cursor-pointer';
+        }
+      });
+
+      showToast(`Memutar ${chapter.title.split(':')[0]}.`, 'info');
+    }
+
+    function applyVideoUrl(customUrl = null, silent = false) {
+      const inputEl = document.getElementById('input-video-url');
+      const raw = customUrl !== null ? customUrl : inputEl.value;
+      const { embedUrl, watchUrl } = convertVideoToEmbedUrl(raw);
+
+      if (!embedUrl) {
+        if (!silent) showToast('Masukkan link video YouTube atau Google Drive terlebih dahulu.', 'error');
+        return;
+      }
+
+      inputEl.value = raw.trim();
+      document.getElementById('video-iframe').src = embedUrl;
+      document.getElementById('btn-video-newtab').href = watchUrl;
+      document.getElementById('video-status-label').innerHTML = `<i class="fa-solid fa-circle-play text-rose-400 mr-1.5"></i>Video Pembelajaran Kustom Aktif`;
+
+      localStorage.setItem('astrogeo_video_url', raw.trim());
+      updateSettingsBadges();
+      if (!silent) showToast('Video pembelajaran berhasil dimuat!', 'success');
+    }
+
+    function saveVideoNotes(manual = false) {
+      const noteText = document.getElementById('student-video-note')?.value || '';
+      const checks = Array.from(document.querySelectorAll('.video-check')).map(cb => cb.checked);
+
+      localStorage.setItem('astrogeo_video_note', noteText);
+      localStorage.setItem('astrogeo_video_checks', JSON.stringify(checks));
+
+      const statusEl = document.getElementById('note-saved-status');
+      if (statusEl) {
+        statusEl.textContent = 'Tersimpan otomatis barusan';
+        statusEl.className = 'text-[11px] text-emerald-400 font-medium';
+      }
+      if (manual) showToast('Catatan & checklist simak video tersimpan!', 'success');
+    }
+
+    function loadVideoNotes() {
+      const savedNote = localStorage.getItem('astrogeo_video_note');
+      const savedChecks = JSON.parse(localStorage.getItem('astrogeo_video_checks') || '[]');
+
+      const noteEl = document.getElementById('student-video-note');
+      if (noteEl && savedNote !== null) {
+        noteEl.value = savedNote;
+      }
+
+      const checkEls = document.querySelectorAll('.video-check');
+      checkEls.forEach((cb, idx) => {
+        if (typeof savedChecks[idx] === 'boolean') {
+          cb.checked = savedChecks[idx];
+        }
+      });
+
+      if (noteEl) {
+        noteEl.addEventListener('input', () => saveVideoNotes(false));
+      }
+    }
+
+    function applyScratchUrl(customUrl = null, silent = false) {
+      const inputEl = document.getElementById('input-scratch-url');
+      const raw = customUrl !== null ? customUrl : inputEl.value;
+      const clean = extractUrlFromInput(raw);
+
+      if (!clean) {
+        if (!silent) showToast('Masukkan link proyek Scratch terlebih dahulu.', 'error');
+        return;
+      }
+
+      let embedUrl = clean;
+      const scratchIdMatch = clean.match(/scratch\.mit\.edu\/projects\/(\d+)/i);
+      if (scratchIdMatch && scratchIdMatch[1]) {
+        embedUrl = `https://scratch.mit.edu/projects/${scratchIdMatch[1]}/embed`;
+      }
+
+      inputEl.value = clean;
+      document.getElementById('scratch-iframe').src = embedUrl;
+      document.getElementById('scratch-iframe-wrapper').classList.remove('hidden');
+      document.getElementById('scratch-demo-wrapper').classList.add('hidden');
+      document.getElementById('btn-reset-scratch').classList.remove('hidden');
+      document.getElementById('scratch-status-label').innerHTML = `<i class="fa-solid fa-circle-play text-amber-400 mr-1.5"></i>Proyek Scratch Interaktif Aktif`;
+
+      localStorage.setItem('astrogeo_scratch_url', clean);
+      updateSettingsBadges();
+      if (!silent) showToast('Proyek Scratch berhasil dimuat!', 'success');
+    }
+
+    function resetScratchDemo() {
+      document.getElementById('scratch-iframe').src = '';
+      document.getElementById('scratch-iframe-wrapper').classList.add('hidden');
+      document.getElementById('scratch-demo-wrapper').classList.remove('hidden');
+      document.getElementById('btn-reset-scratch').classList.add('hidden');
+      document.getElementById('input-scratch-url').value = '';
+      document.getElementById('scratch-status-label').innerHTML = `<i class="fa-solid fa-circle-play text-emerald-400 mr-1.5"></i>Simulasi Interaktif Tata Surya Bawaan (Tempel URL Scratch di atas untuk mengganti)`;
+      localStorage.removeItem('astrogeo_scratch_url');
+      updateSettingsBadges();
+      showToast('Kembali ke simulasi tata surya bawaan.', 'info');
+    }
+
+    function applyGeniallyUrl(customUrl = null, silent = false) {
+      const inputEl = document.getElementById('input-genially-url');
+      const raw = customUrl !== null ? customUrl : inputEl.value;
+      const clean = extractUrlFromInput(raw);
+
+      if (!clean) {
+        if (!silent) showToast('Masukkan tautan Genially terlebih dahulu.', 'error');
+        return;
+      }
+
+      inputEl.value = clean;
+      document.getElementById('btn-genially-newtab').href = clean;
+      document.getElementById('genially-demo-wrapper').classList.add('hidden');
+      document.getElementById('btn-reset-genially').classList.remove('hidden');
+
+      if (clean.includes('6b0e429a8566333f545fc753')) {
+        document.getElementById('genially-official-wrapper').classList.remove('hidden');
+        document.getElementById('genially-iframe-wrapper').classList.add('hidden');
+        document.getElementById('genially-status-label').innerHTML = `<i class="fa-solid fa-wand-magic-sparkles text-purple-400 mr-1.5"></i>Media Evaluasi Genially Aktif (ID: 6b0e429a8566333f545fc753)`;
+      } else {
+        document.getElementById('genially-official-wrapper').classList.add('hidden');
+        document.getElementById('genially-iframe').src = clean;
+        document.getElementById('genially-iframe-wrapper').classList.remove('hidden');
+        document.getElementById('genially-status-label').innerHTML = `<i class="fa-solid fa-wand-magic-sparkles text-purple-400 mr-1.5"></i>Media Evaluasi Genially Aktif`;
+      }
+
+      localStorage.setItem('astrogeo_genially_url', clean);
+      updateSettingsBadges();
+      if (!silent) showToast('Evaluasi Genially berhasil dimuat!', 'success');
+    }
+
+    function resetGeniallyDemo() {
+      document.getElementById('genially-iframe').src = '';
+      document.getElementById('genially-official-wrapper').classList.add('hidden');
+      document.getElementById('genially-iframe-wrapper').classList.add('hidden');
+      document.getElementById('genially-demo-wrapper').classList.remove('hidden');
+      document.getElementById('btn-reset-genially').classList.add('hidden');
+      document.getElementById('input-genially-url').value = '';
+      document.getElementById('genially-status-label').innerHTML = `<i class="fa-solid fa-shield-halved text-purple-400 mr-1.5"></i>Kuis Evaluasi Interaktif Bawaan (Tempel link Genially di atas untuk memuat kuis Genially)`;
+      localStorage.removeItem('astrogeo_genially_url');
+      updateSettingsBadges();
+      showToast('Kembali ke kuis evaluasi bawaan.', 'info');
+    }
+
+    function toggleElementFullscreen(elementId) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+
+      if (!document.fullscreenElement) {
+        if (el.requestFullscreen) {
+          el.requestFullscreen().catch(() => {
+            showToast('Mode layar penuh tidak diizinkan oleh browser saat ini.', 'error');
+          });
+        }
+      } else {
+        if (document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+      }
+    }
+
+    // -----------------------------------------------------------------------
+    // 3. TEACHER SETTINGS MODAL CONTROLS
+    // -----------------------------------------------------------------------
+    function openSettingsModal() {
+      document.getElementById('modal-menti-input').value = localStorage.getItem('astrogeo_menti_url') || '';
+      document.getElementById('modal-video-input').value = localStorage.getItem('astrogeo_video_url') || '';
+      document.getElementById('modal-scratch-input').value = localStorage.getItem('astrogeo_scratch_url') || DEFAULT_SCRATCH_URL;
+      document.getElementById('modal-genially-input').value = localStorage.getItem('astrogeo_genially_url') || DEFAULT_GENIALLY_URL;
+      updateSettingsBadges();
+
+      const modal = document.getElementById('settings-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSettingsModal() {
+      const modal = document.getElementById('settings-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function saveSettingsFromModal() {
+      const mentiVal = document.getElementById('modal-menti-input').value.trim();
+      const videoVal = document.getElementById('modal-video-input').value.trim();
+      const scratchVal = document.getElementById('modal-scratch-input').value.trim();
+      const geniallyVal = document.getElementById('modal-genially-input').value.trim();
+
+      if (mentiVal) applyMentimeterUrl(mentiVal, true);
+      else resetMentimeterDemo();
+
+      if (videoVal) applyVideoUrl(videoVal, true);
+
+      if (scratchVal) applyScratchUrl(scratchVal, true);
+      else resetScratchDemo();
+
+      if (geniallyVal) applyGeniallyUrl(geniallyVal, true);
+      else resetGeniallyDemo();
+
+      closeSettingsModal();
+      showToast('Semua pengaturan tautan media pembelajaran telah disimpan!', 'success');
+    }
+
+    function clearAllSavedLinks() {
+      localStorage.removeItem('astrogeo_menti_url');
+      localStorage.removeItem('astrogeo_video_url');
+      localStorage.removeItem('astrogeo_scratch_url');
+      localStorage.removeItem('astrogeo_genially_url');
+
+      document.getElementById('modal-menti-input').value = '';
+      document.getElementById('modal-video-input').value = '';
+      document.getElementById('modal-scratch-input').value = DEFAULT_SCRATCH_URL;
+      document.getElementById('modal-genially-input').value = DEFAULT_GENIALLY_URL;
+
+      resetMentimeterDemo();
+      document.getElementById('input-video-url').value = '';
+      selectVideoChapter(0);
+      applyScratchUrl(DEFAULT_SCRATCH_URL, true);
+      applyGeniallyUrl(DEFAULT_GENIALLY_URL, true);
+      localStorage.removeItem('astrogeo_scratch_url');
+      localStorage.removeItem('astrogeo_genially_url');
+      updateSettingsBadges();
+      showToast('Seluruh tautan dikembalikan ke pengaturan default.', 'info');
+    }
+
+    // -----------------------------------------------------------------------
+    // 4. STUDENT PROGRESS TRACKING (4 STAGES) & DEVICE VIEW MODE (HP/LAPTOP)
+    // -----------------------------------------------------------------------
+    let currentDeviceMode = 'laptop';
+
+    function setDeviceViewMode(mode, silent = false) {
+      currentDeviceMode = mode;
+      const wrapper = document.getElementById('app-viewport-wrapper');
+      const btnLaptop = document.getElementById('btn-mode-laptop');
+      const btnHp = document.getElementById('btn-mode-hp');
+      const bannerIcon = document.getElementById('banner-device-icon');
+      const bannerLabel = document.getElementById('banner-device-label');
+      const switchTarget = document.getElementById('banner-switch-target');
+      const bottomNav = document.getElementById('mobile-bottom-nav');
+
+      if (mode === 'hp') {
+        wrapper.classList.add('max-w-md', 'mx-auto', 'border-x', 'border-cyan-500/25', 'shadow-2xl', 'bg-space-950/60', 'pb-24');
+        wrapper.classList.remove('w-full');
+
+        btnHp.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer bg-cyan-500 text-space-950';
+        btnLaptop.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer text-slate-300 hover:text-white';
+
+        bannerIcon.className = 'fa-solid fa-mobile-screen-button text-cyan-400';
+        bannerLabel.textContent = 'Versi HP (Navigasi Sentuh & Layar Vertikal)';
+        switchTarget.textContent = 'Versi Laptop';
+
+        bottomNav.classList.remove('lg:hidden');
+        bottomNav.classList.add('block');
+      } else {
+        wrapper.classList.remove('max-w-md', 'mx-auto', 'border-x', 'border-cyan-500/25', 'shadow-2xl', 'bg-space-950/60', 'pb-24');
+        wrapper.classList.add('w-full');
+
+        btnLaptop.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer bg-cyan-500 text-space-950';
+        btnHp.className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer text-slate-300 hover:text-white';
+
+        bannerIcon.className = 'fa-solid fa-laptop text-cyan-400';
+        bannerLabel.textContent = 'Versi Laptop (Layar Lebar)';
+        switchTarget.textContent = 'Versi HP';
+
+        bottomNav.classList.remove('block');
+        bottomNav.classList.add('lg:hidden');
+      }
+
+      localStorage.setItem('astrogeo_device_mode', mode);
+      window.dispatchEvent(new Event('resize'));
+      if (!silent) {
+        showToast(mode === 'hp' ? 'Beralih ke Versi HP (Mobile).' : 'Beralih ke Versi Laptop (Desktop).', 'info');
+      }
+    }
+
+    function toggleDeviceViewMode() {
+      setDeviceViewMode(currentDeviceMode === 'laptop' ? 'hp' : 'laptop');
+    }
+
+    let completedStages = JSON.parse(localStorage.getItem('astrogeo_progress') || '[]');
+
+    function updateProgressUI() {
+      const count = completedStages.length;
+      document.getElementById('progress-badge').textContent = `${count}/4`;
+      const mobileBadge = document.getElementById('progress-badge-mobile');
+      if (mobileBadge) mobileBadge.textContent = `${count}/4`;
+      document.getElementById('top-progress-bar').style.width = `${(count / 4) * 100}%`;
+
+      [1, 2, 3, 4].forEach(num => {
+        const btn = document.getElementById(`btn-complete-${num}`);
+        if (!btn) return;
+        const isDone = completedStages.includes(num);
+        if (isDone) {
+          btn.className = 'self-start md:self-auto px-4 py-2.5 rounded-xl border border-emerald-500/60 bg-emerald-500/20 text-emerald-300 text-sm font-bold flex items-center gap-2 transition cursor-pointer';
+          btn.innerHTML = `<i class="fa-solid fa-circle-check"></i><span>Tahap ${num} Selesai</span>`;
+        } else {
+          const themeColors = {
+            1: 'border-cyan-500/40 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300',
+            2: 'border-rose-500/40 bg-rose-500/10 hover:bg-rose-500/20 text-rose-300',
+            3: 'border-amber-500/40 bg-amber-500/10 hover:bg-amber-500/20 text-amber-300',
+            4: 'border-purple-500/40 bg-purple-500/10 hover:bg-purple-500/20 text-purple-300'
+          };
+          btn.className = `self-start md:self-auto px-4 py-2.5 rounded-xl border ${themeColors[num]} text-sm font-semibold flex items-center gap-2 transition cursor-pointer`;
+          btn.innerHTML = `<i class="fa-regular fa-circle-check"></i><span>Tandai Tahap ${num} Selesai</span>`;
+        }
+      });
+    }
+
+    function toggleStageComplete(stageNum) {
+      if (completedStages.includes(stageNum)) {
+        completedStages = completedStages.filter(n => n !== stageNum);
+        showToast(`Status Tahap ${stageNum} dibatalkan.`, 'info');
+      } else {
+        completedStages.push(stageNum);
+        showToast(`Hebat! Tahap ${stageNum} ditandai selesai.`, 'success');
+      }
+      localStorage.setItem('astrogeo_progress', JSON.stringify(completedStages));
+      updateProgressUI();
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. DEMO MENTIMETER POLL & WORD CLOUD
+    // -----------------------------------------------------------------------
+    let pollVotes = [42, 28, 18, 12];
+
+    function voteDemoPoll(index) {
+      pollVotes[index] += 3;
+      const total = pollVotes.reduce((a, b) => a + b, 0);
+      pollVotes.forEach((val, idx) => {
+        const pct = Math.round((val / total) * 100);
+        document.getElementById(`poll-pct-${idx}`).textContent = `${pct}%`;
+        document.getElementById(`poll-bar-${idx}`).style.width = `${pct}%`;
+      });
+      showToast('Suara Anda tercatat pada simulasi apersepsi!', 'success');
+    }
+
+    function addWordCloudTag() {
+      const input = document.getElementById('wordcloud-input');
+      const word = input.value.trim();
+      if (!word) return;
+
+      const styles = [
+        'bg-cyan-500/20 text-cyan-300 text-sm font-bold',
+        'bg-amber-500/20 text-amber-300 text-sm font-semibold',
+        'bg-purple-500/20 text-purple-300 text-base font-bold',
+        'bg-emerald-500/20 text-emerald-300 text-xs font-semibold'
+      ];
+      const randomStyle = styles[Math.floor(Math.random() * styles.length)];
+      const tag = document.createElement('span');
+      tag.className = `px-3 py-1 rounded-full ${randomStyle}`;
+      tag.textContent = word;
+
+      document.getElementById('wordcloud-tags').prepend(tag);
+      input.value = '';
+      showToast(`Kata "${word}" ditambahkan ke Word Cloud!`, 'info');
+    }
+
+    // -----------------------------------------------------------------------
+    // 6. MATERI TABS SWITCHER
+    // -----------------------------------------------------------------------
+    function switchMateriTab(tabName) {
+      document.querySelectorAll('.materi-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById(`materi-panel-${tabName}`).classList.remove('hidden');
+
+      document.querySelectorAll('.materi-tab-btn').forEach(btn => {
+        btn.className = 'materi-tab-btn px-4 py-2.5 rounded-xl bg-space-950 text-slate-300 hover:text-white border border-slate-700 font-semibold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer';
+      });
+      const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+      activeBtn.className = 'materi-tab-btn px-4 py-2.5 rounded-xl bg-amber-500 text-space-950 font-bold text-xs sm:text-sm flex items-center gap-2 transition cursor-pointer';
+    }
+
+    // -----------------------------------------------------------------------
+    // 7. BUILT-IN HTML5 SOLAR SYSTEM SIMULATION (FALLBACK SCRATCH CANVAS)
+    // -----------------------------------------------------------------------
+    let solarPaused = false;
+    let showSolarLabels = true;
+    let showSolarOrbits = true;
+    const planetsData = [
+      { name: 'Merkurius', dist: 0.16, radius: 4, speed: 0.032, color: '#94A3B8', angle: 0.5, info: 'Planet Dalam • Jarak 57,9 juta km dari Matahari. Kala revolusi 88 hari.' },
+      { name: 'Venus', dist: 0.24, radius: 6, speed: 0.022, color: '#FBBF24', angle: 2.1, info: 'Planet Dalam • Planet terpanas akibat efek rumah kaca atmosfer CO₂ yang tebal.' },
+      { name: 'Bumi', dist: 0.33, radius: 6.5, speed: 0.016, color: '#38BDF8', angle: 4.0, info: 'Planet Dalam • Satu-satunya planet dengan air cair stabil. Kala revolusi 365,25 hari.' },
+      { name: 'Mars', dist: 0.42, radius: 5, speed: 0.012, color: '#F87171', angle: 1.2, info: 'Planet Dalam • Dijuluki Planet Merah karena kandungan oksida besi di permukaannya.' },
+      { name: 'Jupiter', dist: 0.58, radius: 12, speed: 0.007, color: '#FDBA74', angle: 3.3, info: 'Planet Luar (Jovian) • Planet terbesar di Tata Surya dengan Bintik Merah Raksasa.' },
+      { name: 'Saturnus', dist: 0.72, radius: 10, speed: 0.005, color: '#FDE68A', angle: 5.1, hasRing: true, info: 'Planet Luar (Jovian) • Memiliki sistem cincin es dan batuan yang paling mencolok.' },
+      { name: 'Uranus', dist: 0.84, radius: 8, speed: 0.0035, color: '#67E8F9', angle: 0.9, info: 'Planet Luar (Raksasa Es) • Sumbu rotasinya miring ekstrem hingga 98 derajat.' },
+      { name: 'Neptunus', dist: 0.94, radius: 7.5, speed: 0.0025, color: '#60A5FA', angle: 2.7, info: 'Planet Luar (Raksasa Es) • Planet terjauh dari Matahari dengan angin supersonik.' }
+    ];
+
+    function toggleSolarPause() {
+      solarPaused = !solarPaused;
+      const btn = document.getElementById('btn-solar-pause');
+      btn.innerHTML = solarPaused
+        ? '<i class="fa-solid fa-play"></i> Lanjut Orbit'
+        : '<i class="fa-solid fa-pause"></i> Jeda Orbit';
+    }
+
+    function toggleSolarLabels() {
+      showSolarLabels = !showSolarLabels;
+    }
+
+    function toggleSolarOrbits() {
+      showSolarOrbits = !showSolarOrbits;
+    }
+
+    function initSolarCanvas() {
+      const canvas = document.getElementById('solar-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      function resizeCanvas() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        canvas.width = rect.width;
+        canvas.height = rect.height;
+      }
+      resizeCanvas();
+      window.addEventListener('resize', resizeCanvas);
+
+      canvas.addEventListener('click', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const clickX = e.clientX - rect.left;
+        const clickY = e.clientY - rect.top;
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const maxR = Math.min(cx, cy) * 0.9;
+
+        if (Math.hypot(clickX - cx, clickY - cy) <= 24) {
+          document.getElementById('hud-planet-name').textContent = 'Matahari (Bintang Pusat)';
+          document.getElementById('hud-planet-dot').style.backgroundColor = '#F59E0B';
+          document.getElementById('hud-planet-desc').textContent = 'Bintang tipe G2V yang menyumbang 99,86% massa seluruh sistem Tata Surya.';
+          return;
+        }
+
+        for (const p of planetsData) {
+          const orbitR = p.dist * maxR;
+          const px = cx + Math.cos(p.angle) * orbitR;
+          const py = cy + Math.sin(p.angle) * orbitR;
+          if (Math.hypot(clickX - px, clickY - py) <= p.radius + 12) {
+            document.getElementById('hud-planet-name').textContent = p.name;
+            document.getElementById('hud-planet-dot').style.backgroundColor = p.color;
+            document.getElementById('hud-planet-desc').textContent = p.info;
+            break;
+          }
+        }
+      });
+
+      function animate() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const cx = canvas.width / 2;
+        const cy = canvas.height / 2;
+        const maxR = Math.min(cx, cy) * 0.9;
+        const speedMultiplier = parseFloat(document.getElementById('solar-speed')?.value || 1);
+
+        const sunGrad = ctx.createRadialGradient(cx, cy, 4, cx, cy, 34);
+        sunGrad.addColorStop(0, '#FEF08A');
+        sunGrad.addColorStop(0.4, '#F59E0B');
+        sunGrad.addColorStop(1, 'rgba(245, 158, 11, 0)');
+        ctx.fillStyle = sunGrad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 34, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#FBBF24';
+        ctx.beginPath();
+        ctx.arc(cx, cy, 15, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.save();
+        ctx.setLineDash([2, 6]);
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.25)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 0.50 * maxR, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.restore();
+
+        planetsData.forEach(p => {
+          const orbitR = p.dist * maxR;
+
+          if (showSolarOrbits) {
+            ctx.strokeStyle = 'rgba(56, 189, 248, 0.16)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.arc(cx, cy, orbitR, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          if (!solarPaused) {
+            p.angle += p.speed * speedMultiplier;
+          }
+
+          const px = cx + Math.cos(p.angle) * orbitR;
+          const py = cy + Math.sin(p.angle) * orbitR;
+
+          if (p.hasRing) {
+            ctx.strokeStyle = 'rgba(253, 230, 138, 0.65)';
+            ctx.lineWidth = 2.5;
+            ctx.beginPath();
+            ctx.ellipse(px, py, p.radius + 7, p.radius * 0.45, 0.3, 0, Math.PI * 2);
+            ctx.stroke();
+          }
+
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(px, py, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+
+          if (showSolarLabels) {
+            ctx.fillStyle = '#CBD5E1';
+            ctx.font = '11px Inter, sans-serif';
+            ctx.fillText(p.name, px + p.radius + 5, py + 4);
+          }
+        });
+
+        requestAnimationFrame(animate);
+      }
+
+      animate();
+    }
+
+    // -----------------------------------------------------------------------
+    // 8. BUILT-IN GAMIFIED QUIZ (FALLBACK GENIALLY - 5 QUESTIONS)
+    // -----------------------------------------------------------------------
+    const quizQuestions = [
+      {
+        q: 'Teori pembentukan tata surya yang dikemukakan oleh Immanuel Kant dan Pierre-Simon Laplace menyatakan bahwa tata surya berasal dari...',
+        options: [
+          'Ledakan bintang kembar raksasa di galaksi',
+          'Kabut gas dan debu panas yang berputar dan menyusut (Nebula)',
+          'Tumbukan komet raksasa dengan Matahari purba',
+          'Pasang surut filamen gas akibat bintang melintas'
+        ],
+        answer: 1,
+        explanation: 'Tepat! Teori Nebula (Kabut) oleh Kant & Laplace menjelaskan kondensasi kabut gas berputar yang membentuk Matahari di pusat dan planet di cincin luar.'
+      },
+      {
+        q: 'Kelompok planet yang termasuk ke dalam kategori Planet Dalam (Terestrial) dibatasi oleh sabuk asteroid adalah...',
+        options: [
+          'Jupiter, Saturnus, Uranus, Neptunus',
+          'Merkurius, Venus, Bumi, Mars',
+          'Bumi, Mars, Jupiter, Saturnus',
+          'Merkurius, Venus, Uranus, Neptunus'
+        ],
+        answer: 1,
+        explanation: 'Benar! Merkurius, Venus, Bumi, dan Mars merupakan planet dalam yang tersusun atas batuan silikat dan logam padat.'
+      },
+      {
+        q: 'Fenomena pergantian empat musim di wilayah lintang sedang dan perbedaan durasi siang-malam disebabkan oleh...',
+        options: [
+          'Rotasi Bumi pada porosnya dari Barat ke Timur',
+          'Revolusi Bulan mengelilingi Bumi',
+          'Revolusi Bumi mengelilingi Matahari dengan kemiringan sumbu 23,5°',
+          'Gaya pasang surut gravitasi Jupiter'
+        ],
+        answer: 2,
+        explanation: 'Luar biasa! Kemiringan sumbu Bumi sebesar 23,5° saat berevolusi mengelilingi Matahari menyebabkan perubahan sudut datang sinar Matahari sepanjang tahun.'
+      },
+      {
+        q: 'Mengapa suhu permukaan Planet Venus lebih panas dibandingkan Planet Merkurius meskipun jarak Venus lebih jauh dari Matahari?',
+        options: [
+          'Venus memiliki kala rotasi yang jauh lebih cepat dari Merkurius',
+          'Atmosfer Venus didominasi gas karbon dioksida (CO₂) tebal yang memicu efek rumah kaca ekstrem',
+          'Inti planet Venus masih memancarkan reaksi fusi nuklir aktif',
+          'Venus tidak memiliki kemiringan sumbu rotasi sama sekali'
+        ],
+        answer: 1,
+        explanation: 'Analisis tepat! Atmosfer Venus terdiri atas ±96% CO₂ dengan awan asam sulfat pekat yang memerangkap panas matahari secara ekstrem.'
+      },
+      {
+        q: 'Apabila kota Pontianak (0° LU/LS, 109° BT) menunjukkan pukul 10.00 WIB, maka waktu lokal di wilayah Jayapura (141° BT) menunjukkan pukul...',
+        options: [
+          '08.00 WIT',
+          '11.00 WITA',
+          '12.00 WIT',
+          '13.00 WIT'
+        ],
+        answer: 2,
+        explanation: 'Benar! Selisih bujur standar WIB (105° BT) dan WIT (135° BT) adalah 30°, sehingga selisih waktunya 2 jam lebih awal (10.00 + 2 jam = 12.00 WIT).'
+      }
+    ];
+
+    let currentQuizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    function renderQuizQuestion() {
+      const item = quizQuestions[currentQuizIdx];
+      quizAnswered = false;
+      document.getElementById('quiz-progress-text').textContent = `Pertanyaan ${currentQuizIdx + 1} dari ${quizQuestions.length}`;
+      document.getElementById('quiz-question').textContent = item.q;
+      document.getElementById('quiz-feedback').classList.add('hidden');
+      document.getElementById('btn-next-quiz').classList.add('hidden');
+
+      const optionsContainer = document.getElementById('quiz-options');
+      optionsContainer.innerHTML = '';
+
+      item.options.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.className = 'w-full p-4 rounded-2xl bg-space-900/90 hover:bg-purple-500/15 border border-slate-700 hover:border-purple-400 text-left text-sm sm:text-base text-slate-200 transition cursor-pointer flex items-center gap-3';
+        btn.innerHTML = `<span class="w-7 h-7 rounded-lg bg-slate-800 text-purple-300 font-bold text-xs flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span><span>${opt}</span>`;
+        btn.onclick = () => selectQuizAnswer(idx, btn);
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectQuizAnswer(selectedIdx, btnElement) {
+      if (quizAnswered) return;
+      quizAnswered = true;
+
+      const item = quizQuestions[currentQuizIdx];
+      const feedbackEl = document.getElementById('quiz-feedback');
+      const allBtns = document.getElementById('quiz-options').querySelectorAll('button');
+
+      allBtns.forEach((b, idx) => {
+        b.disabled = true;
+        if (idx === item.answer) {
+          b.className = 'w-full p-4 rounded-2xl bg-emerald-500/20 border border-emerald-400 text-left text-sm sm:text-base text-emerald-200 font-semibold flex items-center gap-3';
+        } else if (idx === selectedIdx) {
+          b.className = 'w-full p-4 rounded-2xl bg-rose-500/20 border border-rose-400 text-left text-sm sm:text-base text-rose-200 flex items-center gap-3';
+        }
+      });
+
+      if (selectedIdx === item.answer) {
+        quizScore += 100;
+        document.getElementById('quiz-score-display').textContent = `Skor: ${quizScore} / 500`;
+        feedbackEl.className = 'mt-5 p-4 rounded-2xl text-sm bg-emerald-500/15 border border-emerald-500/40 text-emerald-200';
+        feedbackEl.innerHTML = `<i class="fa-solid fa-circle-check mr-1.5"></i> ${item.explanation}`;
+      } else {
+        feedbackEl.className = 'mt-5 p-4 rounded-2xl text-sm bg-rose-500/15 border border-rose-500/40 text-rose-200';
+        feedbackEl.innerHTML = `<i class="fa-solid fa-circle-xmark mr-1.5"></i> Kurang tepat. ${item.explanation}`;
+      }
+
+      feedbackEl.classList.remove('hidden');
+      const nextBtn = document.getElementById('btn-next-quiz');
+      nextBtn.textContent = currentQuizIdx < quizQuestions.length - 1 ? 'Pertanyaan Berikutnya →' : 'Lihat Hasil Akhir';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function nextQuizQuestion() {
+      if (currentQuizIdx < quizQuestions.length - 1) {
+        currentQuizIdx++;
+        renderQuizQuestion();
+      } else {
+        const quizBox = document.getElementById('quiz-box');
+        quizBox.innerHTML = `
+          <div class="text-center py-6">
+            <div class="w-16 h-16 rounded-2xl bg-amber-500/20 text-amber-400 flex items-center justify-center text-3xl mx-auto mb-4">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white mb-2">Misi Evaluasi Selesai!</h3>
+            <p class="text-slate-300 text-sm mb-4">Skor akhir kamu pada kuis simulasi Tata Surya adalah <strong class="text-amber-400 text-lg">${quizScore} / 500</strong>.</p>
+            <button onclick="restartQuiz()" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm transition cursor-pointer">
+              Ulangi Kuis
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function restartQuiz() {
+      currentQuizIdx = 0;
+      quizScore = 0;
+      document.getElementById('quiz-score-display').textContent = 'Skor: 0 / 500';
+      document.getElementById('quiz-box').innerHTML = `
+        <p id="quiz-progress-text" class="text-xs text-slate-400 uppercase tracking-wider font-semibold mb-2"></p>
+        <h3 id="quiz-question" class="font-display text-lg sm:text-2xl font-bold text-white mb-6"></h3>
+        <div id="quiz-options" class="space-y-3"></div>
+        <div id="quiz-feedback" class="hidden mt-5 p-4 rounded-2xl text-sm"></div>
+        <div class="mt-6 flex justify-end">
+          <button id="btn-next-quiz" onclick="nextQuizQuestion()" class="hidden px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white font-bold text-sm transition cursor-pointer"></button>
+        </div>
+      `;
+      renderQuizQuestion();
+    }
+
+    // -----------------------------------------------------------------------
+    // 9. INITIALIZATION ON WINDOW LOAD
+    // -----------------------------------------------------------------------
+    window.onload = function () {
+      const savedMenti = localStorage.getItem('astrogeo_menti_url');
+      const savedVideo = localStorage.getItem('astrogeo_video_url');
+      const savedScratch = localStorage.getItem('astrogeo_scratch_url');
+      const savedGenially = localStorage.getItem('astrogeo_genially_url');
+
+      if (savedMenti) applyMentimeterUrl(savedMenti, true);
+      if (savedVideo) applyVideoUrl(savedVideo, true);
+      if (savedScratch) {
+        applyScratchUrl(savedScratch, true);
+      } else {
+        applyScratchUrl(DEFAULT_SCRATCH_URL, true);
+        localStorage.removeItem('astrogeo_scratch_url');
+      }
+      if (savedGenially) {
+        applyGeniallyUrl(savedGenially, true);
+      } else {
+        applyGeniallyUrl(DEFAULT_GENIALLY_URL, true);
+        localStorage.removeItem('astrogeo_genially_url');
+      }
+
+      loadVideoNotes();
+      updateProgressUI();
+
+      const savedDeviceMode = localStorage.getItem('astrogeo_device_mode');
+      if (savedDeviceMode === 'hp' || savedDeviceMode === 'laptop') {
+        setDeviceViewMode(savedDeviceMode, true);
+      } else {
+        setDeviceViewMode(window.innerWidth < 768 ? 'hp' : 'laptop', true);
+      }
+
+      initSolarCanvas();
+      renderQuizQuestion();
+    };
+
+    // Script Resmi Embed Genially
+    (function (d) {
+      var js, id = "genially-embed-js", ref = d.getElementsByTagName("script")[0];
+      if (d.getElementById(id)) { return; }
+      js = d.createElement("script");
+      js.id = id;
+      js.async = true;
+      js.src = "https://view.genially.com/static/embed/embed.js";
+      ref.parentNode.insertBefore(js, ref);
+    }(document));
+  </script>
+</body>
+</html>
